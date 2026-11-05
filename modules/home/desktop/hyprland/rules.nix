@@ -10,6 +10,10 @@ _: {
         opacity = 0.93;
       }
       {
+        match.fullscreen = true;
+        opacity = "1.0 override";
+      }
+      {
         match = {
           class = "^brave-origin$";
           initial_title = "^Untitled - Brave Origin$";
