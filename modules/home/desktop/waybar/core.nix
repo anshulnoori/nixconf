@@ -62,9 +62,10 @@ _: {
           };
         };
         clock = {
-          format = "{:%a %b %e %I:%M%p}";
+          # The month changes only monthly, so it stays in the hover tooltip to limit OLED burn-in.
+          format = "{:%a %e %I:%M%p}";
           interval = 60;
-          tooltip = false;
+          tooltip-format = "{:%A, %B %e, %Y}";
         };
         "group/tray-expander" = {
           orientation = "inherit";
