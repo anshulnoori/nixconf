@@ -27,9 +27,17 @@ _: {
         modules-center = ["clock"];
         modules-right = [
           "custom/screenrecording"
-          "group/tray-expander"
-          "tray#notion-calendar"
+          "group/right-cluster"
         ];
+        # Like the left cluster, this plain group is `expanded` while the pointer is over the
+        # drawer or Notion Calendar, which style.nix uses to show the idle calendar icon.
+        "group/right-cluster" = {
+          orientation = "inherit";
+          modules = [
+            "group/tray-expander"
+            "tray#notion-calendar"
+          ];
+        };
 
         "custom/menu" = {
           format = "";

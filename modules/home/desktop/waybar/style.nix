@@ -44,15 +44,18 @@ _: {
       #custom-expand-icon,
       #workspaces button,
       #workspaces button.empty,
-      #tray-expander .tray-group-item {
+      #tray-expander .tray-group-item,
+      #tray.notion-calendar label:not(.active) {
         opacity: 0;
         transition: opacity 539ms cubic-bezier(0.23, 1, 0.32, 1);
       }
 
+      /* Notion Calendar's label stays visible while it shows an event (`active`). */
       #left-cluster.expanded #custom-menu,
       #left-cluster.expanded #workspaces button,
       #tray-expander.expanded #custom-expand-icon,
-      #tray-expander.expanded .tray-group-item { opacity: 1; }
+      #tray-expander.expanded .tray-group-item,
+      #right-cluster.expanded #tray.notion-calendar label { opacity: 1; }
       #left-cluster.expanded #workspaces button.empty { opacity: 0.5; }
 
       #cpu,

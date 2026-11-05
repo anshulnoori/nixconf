@@ -10,8 +10,9 @@
     notionCalendar = inputs.monorepo.packages.${system}.notion-calendar;
     mainBar = home.programs.waybar.settings.mainBar;
     notionCalendarWaybar = mainBar."tray#notion-calendar";
-    notionCalendarIndex = lib.lists.findFirstIndex (module: module == "tray#notion-calendar") null mainBar.modules-right;
-    trayExpanderIndex = lib.lists.findFirstIndex (module: module == "group/tray-expander") null mainBar.modules-right;
+    rightCluster = mainBar."group/right-cluster".modules;
+    notionCalendarIndex = lib.lists.findFirstIndex (module: module == "tray#notion-calendar") null rightCluster;
+    trayExpanderIndex = lib.lists.findFirstIndex (module: module == "group/tray-expander") null rightCluster;
     waybar = home.programs.waybar.package;
   in {
     checks = lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
