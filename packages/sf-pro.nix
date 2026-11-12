@@ -17,7 +17,7 @@ in
     unpackPhase = ''
       runHook preUnpack
       7zz e "$src" SFProFonts.pkg
-      bsdtar -xOf SFProFonts.pkg SFProFontsPackage.pkg/Payload | bsdtar -xf -
+      7zz e -so SFProFonts.pkg SFProFontsPackage.pkg/Payload | bsdtar -xf -
       runHook postUnpack
     '';
     dontConfigure = true;

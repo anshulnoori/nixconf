@@ -33,11 +33,12 @@ sf_pro_source() {
   download_apple "$directory/SF-Pro.dmg"
   7zz e -bd -y "-o$directory" "$directory/SF-Pro.dmg" SFProFonts.pkg >&2
   [[ -f $directory/SFProFonts.pkg && ! -L $directory/SFProFonts.pkg ]] || fail 'Expected SFProFonts.pkg is missing.'
-  bsdtar -tf "$directory/SFProFonts.pkg" >"$directory/installer-paths"
+  # libarchive 3.8.10 rejects this xar installer, so 7-Zip reads the outer package.
+  7zz l -ba -slt "$directory/SFProFonts.pkg" | grep '^Path = ' | cut -c8- >"$directory/installer-paths"
   for path in SFProFontsPackage.pkg/PackageInfo SFProFontsPackage.pkg/Payload; do
     [[ $(grep -Fxc "$path" "$directory/installer-paths") == 1 ]] || fail "Unexpected SF Pro installer layout: $path"
   done
-  bsdtar -xOf "$directory/SFProFonts.pkg" SFProFontsPackage.pkg/PackageInfo >"$directory/PackageInfo"
+  7zz e -so "$directory/SFProFonts.pkg" SFProFontsPackage.pkg/PackageInfo >"$directory/PackageInfo"
   if grep -Eq '<!DOCTYPE|<!ENTITY' "$directory/PackageInfo"; then
     fail 'Unexpected XML declarations in SF Pro PackageInfo.'
     return 1
@@ -45,12 +46,12 @@ sf_pro_source() {
   xmllint --nonet --noout "$directory/PackageInfo"
   identifier=$(xmllint --nonet --xpath 'string(/pkg-info/@identifier)' "$directory/PackageInfo")
   version=$(xmllint --nonet --xpath 'string(/pkg-info/@version)' "$directory/PackageInfo")
-  [[ $identifier == com.apple.pkg.SFProFontsPackage ]] || fail 'Unexpected SF Pro package identifier.'
+  [[ $identifier =~ ^com\.apple\.pkg\.SFProFonts(Package)?$ ]] || fail 'Unexpected SF Pro package identifier.'
   [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail 'Unexpected SF Pro installer version format.'
   old_version=$(jq -er '.version' "$sf_pro_pin")
   [[ $(printf '%s\n' "$old_version" "$version" | sort -V | tail -1) == "$version" ]] || fail 'SF Pro version decreased; inspect the source manually.'
 
-  bsdtar -xOf "$directory/SFProFonts.pkg" SFProFontsPackage.pkg/Payload >"$directory/Payload"
+  7zz e -so "$directory/SFProFonts.pkg" SFProFontsPackage.pkg/Payload >"$directory/Payload"
   bsdtar -tf "$directory/Payload" >"$directory/font-paths"
   while IFS= read -r path; do
     path=${path#./}

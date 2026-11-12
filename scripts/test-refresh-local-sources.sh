@@ -35,22 +35,26 @@ github_json() {
 download_apple() { printf 'fixture DMG bytes' >"$1"; }
 7zz() {
   local arg
-  for arg in "$@"; do
-    if [[ $arg == -o* ]]; then touch "${arg#-o}/SFProFonts.pkg"; fi
-  done
-}
-bsdtar() {
   case "$*" in
-  '-tf '*SFProFonts.pkg)
+  'l -ba -slt '*SFProFonts.pkg)
     [[ $mode != layout ]] || return 0
-    printf 'SFProFontsPackage.pkg/PackageInfo\nSFProFontsPackage.pkg/Payload\n'
+    printf 'Path = SFProFontsPackage.pkg/PackageInfo\nPath = SFProFontsPackage.pkg/Payload\n'
     ;;
   *PackageInfo)
     if [[ $mode == entity ]]; then
       printf '<!DOCTYPE pkg-info><pkg-info/>'
-    else printf '<pkg-info identifier="com.apple.pkg.SFProFontsPackage" version="27.0.1789118100"/>'; fi
+    else printf '<pkg-info identifier="com.apple.pkg.SFProFonts" version="27.0.1789118100"/>'; fi
     ;;
-  '-xOf '*Payload) printf 'fixture payload' ;;
+  *Payload) printf 'fixture payload' ;;
+  *)
+    for arg in "$@"; do
+      if [[ $arg == -o* ]]; then touch "${arg#-o}/SFProFonts.pkg"; fi
+    done
+    ;;
+  esac
+}
+bsdtar() {
+  case "$*" in
   '-tf '*Payload)
     if [[ $mode == traversal ]]; then
       printf '../escape.otf\n'
@@ -69,7 +73,7 @@ xmllint() {
   [[ $mode != xml ]] || return 1
   case "$*" in
   *identifier*)
-    if [[ $mode == identifier ]]; then echo unexpected; else echo com.apple.pkg.SFProFontsPackage; fi
+    if [[ $mode == identifier ]]; then echo unexpected; else echo com.apple.pkg.SFProFonts; fi
     ;;
   *version*)
     if [[ $mode == version ]]; then
