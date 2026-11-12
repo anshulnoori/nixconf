@@ -95,15 +95,19 @@ Update and activate the system from `/etc/nixos` as the login user:
 nh os switch --update
 ```
 
-The System menu's **Update** entry runs the same command in a terminal.
-`--update` runs `nix flake update` before the build. Commit the changed
-`flake.lock` afterwards as `chore(nix): update flake.lock`.
+The System menu's **Update** entry first runs `nix run .#nvfetcher`, then the
+same command in a terminal. `--update` runs `nix flake update` before the build.
+Commit the changed `flake.lock` and `_sources/` afterwards as
+`chore(nix): update flake.lock`.
 
 ### Update sources and CI
 
-Proton GE uses `nvfetcher.toml` and generated files under `_sources/`. Refresh
-them with `nix run .#nvfetcher`. The ARM check packages
-ARM binaries without executing them. Amp keeps its separate self-updater:
+Proton GE and Brave Origin use `nvfetcher.toml` and generated files under
+`_sources/`. Refresh them with `nix run .#nvfetcher`. Brave Origin follows
+Brave's stable release endpoint and installs the official `.deb` through
+`packages/brave-origin.nix`, because nixpkgs removed its package. Brave's
+updater does not run on Linux, so new releases arrive only through this refresh.
+The ARM check packages ARM binaries without executing them. Amp keeps its separate self-updater:
 Nix pins its bootstrap, not the mutable executable under `~/.amp/bin`.
 
 The internal source refresher downloads SF Pro from Apple's official HTTPS URL.

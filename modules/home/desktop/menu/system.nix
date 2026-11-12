@@ -30,7 +30,7 @@ _: {
                 ;;
               update)
                 exec present-terminal "NixOS Update" \
-                  nh os switch --update /etc/nixos
+                  sh -c 'cd /etc/nixos && nix run .#nvfetcher && nh os switch --update /etc/nixos'
                 ;;
               clean)
                 exec present-terminal "Nix Store Cleanup" \

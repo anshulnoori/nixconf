@@ -5,3 +5,7 @@ fetch.url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/downlo
 [proton-ge-aarch64]
 src.github = "GloriousEggroll/proton-ge-custom"
 fetch.url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/$ver/$ver-aarch64.tar.gz"
+
+[brave-origin]
+src.cmd = "curl -fsSL --proto =https https://versions.brave.com/latest/origin-release-linux-x64.version"
+fetch.url = "https://github.com/brave/brave-browser/releases/download/v$ver/brave-origin_$ver_amd64.deb"
