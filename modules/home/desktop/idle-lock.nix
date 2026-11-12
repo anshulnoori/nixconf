@@ -2,7 +2,6 @@ _: {
   flake.modules.homeManager.desktop = {
     config,
     lib,
-    pkgs,
     ...
   }: let
     colors = config.lib.stylix.colors;
@@ -13,16 +12,6 @@ _: {
 
     programs.hyprlock = {
       enable = true;
-      package = pkgs.hyprlock.overrideAttrs (previous: {
-        patches =
-          (previous.patches or [])
-          ++ [
-            (pkgs.fetchurl {
-              url = "https://github.com/hyprwm/hyprlock/commit/1f337a4713e981e75ad4912cbbb5c3dccb7b6717.patch";
-              hash = "sha256-iFd3l062DOSpfbg7A3EvweVf0k7kOQvUWttSNCJV2OM=";
-            })
-          ];
-      });
       settings = {
         general = {
           hide_cursor = true;
