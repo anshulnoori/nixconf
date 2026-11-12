@@ -1,8 +1,8 @@
 diff --git a/include/modules/sni/item.hpp b/include/modules/sni/item.hpp
-index f2e8b3c..dbdbf90 100644
+index 6318a61..a831dfb 100644
 --- a/include/modules/sni/item.hpp
 +++ b/include/modules/sni/item.hpp
-@@ -6,6 +6,7 @@
+@@ -7,6 +7,7 @@
  #include <gtkmm/eventbox.h>
  #include <gtkmm/icontheme.h>
  #include <gtkmm/image.h>
@@ -10,7 +10,7 @@ index f2e8b3c..dbdbf90 100644
  #include <gtkmm/menu.h>
  #include <json/json.h>
  #include <libdbusmenu-gtk/dbusmenu-gtk.h>
-@@ -84,6 +85,11 @@ class Item : public sigc::trackable {
+@@ -87,6 +88,11 @@ class Item : public sigc::trackable {
                  const Glib::VariantContainerBase& arguments);
  
    void updateImage();
@@ -19,22 +19,22 @@ index f2e8b3c..dbdbf90 100644
 +  std::string text_file_;
 +  sigc::connection text_connection_;
 +  bool menu_on_left_click_ = false;
-   static Glib::RefPtr<Gdk::Pixbuf> extractPixBuf(GVariant* variant);
+   Glib::RefPtr<Gdk::Pixbuf> extractPixBuf(GVariant* variant);
    Glib::RefPtr<Gdk::Pixbuf> getIconPixbuf();
    Glib::RefPtr<Gdk::Pixbuf> getAttentionIconPixbuf();
 diff --git a/src/modules/sni/item.cpp b/src/modules/sni/item.cpp
-index 843f386..6e968aa 100644
+index f26c827..2de870e 100644
 --- a/src/modules/sni/item.cpp
 +++ b/src/modules/sni/item.cpp
-@@ -17,6 +17,7 @@
- #include "modules/sni/icon_manager.hpp"
+@@ -25,6 +25,7 @@
+ #include "util/css_class.hpp"
  #include "util/format.hpp"  // IWYU pragma: keep
  #include "util/gtk_icon.hpp"
 +#include "util/json.hpp"
+ #include "util/tooltip.hpp"
  
  template <>
- struct fmt::formatter<Glib::VariantBase> : formatter<std::string> {
-@@ -68,7 +69,22 @@ Item::Item(const std::string& bn, const std::string& op, const Json::Value& conf
+@@ -88,7 +89,22 @@ Item::Item(const std::string& bn, const std::string& op, const Json::Value& conf
  
    auto& window = const_cast<Bar&>(bar).window;
    window.signal_configure_event().connect_notify(sigc::mem_fun(*this, &Item::onConfigure));
@@ -58,7 +58,7 @@ index 843f386..6e968aa 100644
    event_box.add_events(Gdk::BUTTON_PRESS_MASK | Gdk::SCROLL_MASK | Gdk::SMOOTH_SCROLL_MASK);
    event_box.signal_button_press_event().connect(sigc::mem_fun(*this, &Item::handleClick));
    event_box.signal_scroll_event().connect(sigc::mem_fun(*this, &Item::handleScroll));
-@@ -87,6 +103,7 @@ Item::Item(const std::string& bn, const std::string& op, const Json::Value& conf
+@@ -109,6 +125,7 @@ Item::Item(const std::string& bn, const std::string& op, const Json::Value& conf
  }
  
  Item::~Item() {
@@ -66,7 +66,7 @@ index 843f386..6e968aa 100644
    if (this->gtk_menu != nullptr) {
      this->gtk_menu->popdown();
      this->gtk_menu->detach();
-@@ -99,6 +116,30 @@ Item::~Item() {
+@@ -133,6 +150,30 @@ Item::~Item() {
  
  bool Item::isReady() const { return ready_; }
  
@@ -97,7 +97,7 @@ index 843f386..6e968aa 100644
  bool Item::handleMouseEnter(GdkEventCrossing* const& e) {
    event_box.set_state_flags(Gtk::StateFlags::STATE_FLAG_PRELIGHT);
    return false;
-@@ -612,14 +653,23 @@ bool Item::handleClick(GdkEventButton* const& ev) {
+@@ -866,14 +907,23 @@ bool Item::handleClick(GdkEventButton* const& ev) {
    auto parameters = Glib::VariantContainerBase::create_tuple(
        {Glib::Variant<int>::create(ev->x_root + bar_.x_global),
         Glib::Variant<int>::create(ev->y_root + bar_.y_global)});
@@ -123,7 +123,7 @@ index 843f386..6e968aa 100644
  #else
        gtk_menu->popup(ev->button, ev->time);
  #endif
-@@ -615,7 +665,7 @@ bool Item::handleClick(GdkEventButton* const& ev) {
+@@ -882,7 +932,7 @@ bool Item::handleClick(GdkEventButton* const& ev) {
        proxy_->call("ContextMenu", parameters);
        return true;
      }
@@ -133,10 +133,10 @@ index 843f386..6e968aa 100644
      return true;
    } else if (ev->button == 2) {
 diff --git a/src/modules/sni/tray.cpp b/src/modules/sni/tray.cpp
-index 285c103..9bb1646 100644
+index 1751e55..2c6d23c 100644
 --- a/src/modules/sni/tray.cpp
 +++ b/src/modules/sni/tray.cpp
-@@ -60,6 +60,12 @@ void Tray::checkIgnoreList(std::unique_ptr<Item>* item_ptr) {
+@@ -59,6 +59,12 @@ void Tray::checkIgnoreList(std::unique_ptr<Item>* item_ptr) {
  void Tray::queueUpdate() { dp.emit(); }
  
  void Tray::onAdd(std::unique_ptr<Item>& item) {
