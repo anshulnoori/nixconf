@@ -147,6 +147,8 @@
 
     ampDesktopLauncher = pkgs.writeShellApplication {
       name = "amp-desktop";
+      # The app runs gdbus to check for a StatusNotifier tray host.
+      runtimeInputs = [pkgs.glib];
       text = ''
         data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/amp-desktop"
         ${lib.getExe ampDesktopUpdate} --ensure
