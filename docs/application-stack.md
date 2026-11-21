@@ -282,7 +282,7 @@ bookmark service rather than copying browser profile files.
 | Role             | Selection                                    | Packaging notes                                              |
 | ---------------- | -------------------------------------------- | ------------------------------------------------------------ |
 | Secure messaging | Signal Desktop                               | Native Linux client                                          |
-| Community chat   | Discord Canary + Vencord                     | Package declaratively; accept client-mod compatibility risk  |
+| Community chat   | Discord Canary                               | Package declaratively from nixpkgs                           |
 | WhatsApp         | WhatsApp Web installed as a Brave Origin app | No unofficial credential-holding wrapper                     |
 | iMessage         | BlueBubbles client                           | Connect only to the Mac over Tailscale                       |
 | Mail             | Custom client                                | Existing application                                         |
