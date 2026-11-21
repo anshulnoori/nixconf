@@ -28,6 +28,7 @@ _: {
       ];
       amp-desktop-link = linkHandler "Amp" "amp-desktop" "amp-desktop" [
         "x-scheme-handler/com.ampcode.amp.linux.auth"
+        "x-scheme-handler/amp"
       ];
     };
 
@@ -38,6 +39,7 @@ _: {
         "x-scheme-handler/http" = ["brave-origin-link.desktop"];
         "x-scheme-handler/https" = ["brave-origin-link.desktop"];
         "x-scheme-handler/com.ampcode.amp.linux.auth" = ["amp-desktop-link.desktop"];
+        "x-scheme-handler/amp" = ["amp-desktop-link.desktop"];
       };
     };
   };
