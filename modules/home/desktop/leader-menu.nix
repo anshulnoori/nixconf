@@ -157,6 +157,72 @@ _: {
               ];
             }
             {
+              key = "w";
+              desc = "Window";
+              submenu = [
+                {
+                  key = "w";
+                  desc = "Cycle column width";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"colresize +conf\")'";
+                }
+                {
+                  key = "minus";
+                  desc = "Narrower column";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"colresize -conf\")'";
+                }
+                {
+                  key = "equal";
+                  desc = "Wider column";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"colresize +conf\")'";
+                }
+                {
+                  key = "c";
+                  desc = "Center column";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"center\")'";
+                }
+                {
+                  key = "Left";
+                  desc = "Move column left";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"swapcol l\")'";
+                }
+                {
+                  key = "Right";
+                  desc = "Move column right";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"swapcol r\")'";
+                }
+                {
+                  key = "a";
+                  desc = "Merge into left column";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"consume\")'";
+                }
+                {
+                  key = "e";
+                  desc = "Split into own column";
+                  cmd = "hyprctl dispatch 'hl.dsp.layout(\"expel\")'";
+                }
+                {
+                  key = "m";
+                  desc = "Maximize";
+                  cmd = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"maximized\" })'";
+                }
+                {
+                  key = "f";
+                  desc = "Fullscreen";
+                  cmd = "hyprctl dispatch 'hl.dsp.window.fullscreen()'";
+                }
+                {
+                  key = "v";
+                  desc = "Toggle floating";
+                  cmd = "hyprctl dispatch 'hl.dsp.window.float()'";
+                }
+                {
+                  key = "p";
+                  desc = "Pin floating window";
+                  cmd = "hyprctl dispatch 'hl.dsp.window.pin()'";
+                }
+              ];
+            }
+            {
               key = "i";
               desc = "Toggle keep-awake";
               cmd = "nixconf-toggle caffeine";
