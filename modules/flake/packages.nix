@@ -49,11 +49,11 @@
       '';
     };
 
-    ampDesktopVersion = "0.1.29894161";
+    ampDesktopVersion = "0.1.29917801";
 
     ampDesktopDeb = pkgs.fetchurl {
       url = "https://static.ampcode.com/linux/${ampDesktopVersion}/amp-desktop-${ampDesktopVersion}-amd64.deb";
-      sha256 = "99f304924807a8724652ddf7be46d236e18371e757e155bda8b37ec39201cf75";
+      sha256 = "36b02cc190ff8cf04ca62580222175d664d0d9b88a8a167f5faaafc8fdbc6bf4";
     };
 
     ampDesktopLibraries = with pkgs; [
@@ -88,31 +88,32 @@
       wayland
     ];
 
-    ampDesktopLauncher = pkgs.writeShellApplication {
-      name = "amp-desktop";
+    # Like the deb, updates replace current/ in place: the running app then sees its
+    # app.asar change, offers Relaunch to Update, and relaunches current/amp-desktop.
+    ampDesktopUpdate = pkgs.writeShellApplication {
+      name = "amp-desktop-update";
       runtimeInputs = [pkgs.coreutils pkgs.curl pkgs.gnused pkgs.libarchive pkgs.util-linux];
       text = ''
         data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/amp-desktop"
-        versions="$data_dir/versions"
-        mkdir -p "$versions"
+        mkdir -p "$data_dir"
 
         install_deb() {
-          local deb=$1 version=$2 previous staging
-          previous=$(readlink "$data_dir/current" || true)
-          if [[ ! -d "$versions/$version" ]]; then
-            staging=$(mktemp -d "$versions/.staging.XXXXXX")
-            bsdtar -xOf "$deb" 'data.tar.*' | bsdtar -xf - -C "$staging" opt/amp
-            mv "$staging/opt/amp" "$versions/$version"
-            rm -rf "$staging"
+          local deb=$1 version=$2 staging
+          staging=$(mktemp -d "$data_dir/.staging.XXXXXX")
+          bsdtar -xOf "$deb" 'data.tar.*' | bsdtar -xf - -C "$staging" opt/amp
+          printf '%s\n' "$version" >"$staging/opt/amp/.version"
+          rm -rf "$data_dir/previous"
+          if [[ -d "$data_dir/current" && ! -L "$data_dir/current" ]]; then
+            mv --exchange -T "$staging/opt/amp" "$data_dir/current"
+            mv -T "$staging/opt/amp" "$data_dir/previous"
+          else
+            if [[ -d "$data_dir/versions" ]]; then
+              mv -T "$data_dir/versions" "$data_dir/previous"
+            fi
+            rm -f "$data_dir/current"
+            mv -T "$staging/opt/amp" "$data_dir/current"
           fi
-          ln -sfn "versions/$version" "$data_dir/.current.tmp"
-          mv -T "$data_dir/.current.tmp" "$data_dir/current"
-          for dir in "$versions"/*; do
-            case "versions/''${dir##*/}" in
-              "versions/$version" | "$previous") ;;
-              *) rm -rf "$dir" ;;
-            esac
-          done
+          rm -rf "$staging"
         }
 
         update() {
@@ -121,23 +122,35 @@
           version=$(sed -n 's/^pkgver=\([0-9.]*\)$/\1/p' <<<"$pkgbuild")
           hash=$(sed -n "s/^sha256sums_x86_64=('\([0-9a-f]\{64\}\)')$/\1/p" <<<"$pkgbuild")
           [[ -n "$version" && -n "$hash" ]]
-          [[ "$(readlink "$data_dir/current")" != "versions/$version" ]] || return 0
+          [[ "$(cat "$data_dir/current/.version" 2>/dev/null)" != "$version" ]] || return 0
           deb=$(mktemp "$data_dir/.download.XXXXXX")
           trap 'rm -f "$deb"' EXIT
           curl -fsSL --max-time 900 -o "$deb" "https://static.ampcode.com/linux/$version/amp-desktop-$version-amd64.deb"
           sha256sum -c --quiet <<<"$hash  $deb"
           install_deb "$deb" "$version"
+          echo "installed amp-desktop $version"
         }
 
-        (
-          flock 9
-          [[ -x "$data_dir/current/amp-desktop" ]] || install_deb ${ampDesktopDeb} ${ampDesktopVersion}
-        ) 9>"$data_dir/.lock"
+        if [[ "''${1:-}" == --ensure ]]; then
+          (
+            flock 9
+            [[ -x "$data_dir/current/amp-desktop" && ! -L "$data_dir/current" ]] || install_deb ${ampDesktopDeb} ${ampDesktopVersion}
+          ) 9>"$data_dir/.lock"
+        else
+          (
+            flock -n 9 || exit 0
+            update
+          ) 9>"$data_dir/.lock"
+        fi
+      '';
+    };
 
-        (
-          flock -n 9 || exit 0
-          update
-        ) 9>"$data_dir/.lock" >"$data_dir/update.log" 2>&1 &
+    ampDesktopLauncher = pkgs.writeShellApplication {
+      name = "amp-desktop";
+      text = ''
+        data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/amp-desktop"
+        ${lib.getExe ampDesktopUpdate} --ensure
+        ${lib.getExe ampDesktopUpdate} >"$data_dir/update.log" 2>&1 &
 
         export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}''${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
         export NIX_LD_LIBRARY_PATH="${lib.makeLibraryPath ampDesktopLibraries}:${pkgs.addDriverRunpath.driverLink}/lib''${NIX_LD_LIBRARY_PATH:+:$NIX_LD_LIBRARY_PATH}"
@@ -152,6 +165,7 @@
       } ''
         mkdir -p "$out/bin" deb
         ln -s ${lib.getExe ampDesktopLauncher} "$out/bin/amp-desktop"
+        ln -s ${lib.getExe ampDesktopUpdate} "$out/bin/amp-desktop-update"
         bsdtar -xOf ${ampDesktopDeb} 'data.tar.*' | bsdtar -xf - -C deb usr/share/applications usr/share/icons
         cp -r deb/usr/share "$out/share"
         substituteInPlace "$out/share/applications/amp-desktop.desktop" \
