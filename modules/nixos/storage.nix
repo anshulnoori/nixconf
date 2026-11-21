@@ -25,6 +25,38 @@
 
     programs.nh = {
       enable = true;
+      # `nh os switch --update` also refreshes nvfetcher sources, and
+      # `nh os update` is short for it.
+      package = let
+        wrapper = pkgs.writeShellApplication {
+          name = "nh";
+          text = ''
+            nh=${pkgs.nh}/bin/nh
+            if [[ ''${1:-} == os && ''${2:-} == update ]]; then
+              shift 2
+              set -- os switch --update "$@"
+            fi
+            if [[ ''${1:-} == os ]]; then
+              for arg in "$@"; do
+                if [[ $arg == --update || $arg == -u ]]; then
+                  (cd /etc/nixos && nix run .#nvfetcher)
+                  break
+                fi
+              done
+            fi
+            exec "$nh" "$@"
+          '';
+        };
+      in
+        pkgs.symlinkJoin {
+          name = "nh-${pkgs.nh.version}";
+          paths = [pkgs.nh];
+          inherit (pkgs.nh) meta;
+          postBuild = ''
+            rm $out/bin/nh
+            ln -s ${wrapper}/bin/nh $out/bin/nh
+          '';
+        };
       flake = "/etc/nixos";
       clean = {
         enable = true;

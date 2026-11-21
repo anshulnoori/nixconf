@@ -4,7 +4,6 @@ _: {
       name = "nixconf-system";
       runtimeInputs = with pkgs; [
         gnugrep
-        nh
         systemd
       ];
       text = ''
@@ -29,8 +28,7 @@ _: {
                   nh os "$operation" /etc/nixos
                 ;;
               update)
-                exec present-terminal "NixOS Update" \
-                  sh -c 'cd /etc/nixos && nix run .#nvfetcher && nh os switch --update /etc/nixos'
+                exec present-terminal "NixOS Update" nh os update
                 ;;
               clean)
                 exec present-terminal "Nix Store Cleanup" \

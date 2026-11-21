@@ -92,11 +92,13 @@ linear.
 Update and activate the system from `/etc/nixos` as the login user:
 
 ```sh
-nh os switch --update
+nh os update
 ```
 
-The System menu's **Update** entry first runs `nix run .#nvfetcher`, then the
-same command in a terminal. `--update` runs `nix flake update` before the build.
+`nh` is wrapped so that `nh os update` means `nh os switch --update`, and any
+`nh os` command with `--update` first runs `nix run .#nvfetcher`. `--update`
+then runs `nix flake update` before the build. The System menu's **Update**
+entry runs the same command in a terminal.
 Commit the changed `flake.lock` and `_sources/` afterwards as
 `chore(nix): update flake.lock`.
 
