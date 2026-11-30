@@ -60,6 +60,8 @@ _: {
     hl.bind("PRINT", hl.dsp.exec_cmd("capture-screenshot"))
     hl.bind("F20", hl.dsp.exec_cmd("capture-screenshot"))
 
+    hl.bind("ALT_R", hl.dsp.global("anomaly.hex:dictation"))
+
     hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"))
     hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"))
     hl.bind("XF86AudioMute", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"))
