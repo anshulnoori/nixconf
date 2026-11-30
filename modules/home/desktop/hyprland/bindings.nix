@@ -10,7 +10,6 @@ _: {
       end
     end
 
-    -- Briefly show Waybar's hidden left cluster (reveal-signal 9 in waybar/core.nix).
     local function reveal_bar()
       hl.exec_cmd("systemctl --user kill --kill-whom=main -s RTMIN+9 waybar.service")
     end

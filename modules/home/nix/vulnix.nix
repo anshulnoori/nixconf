@@ -12,7 +12,6 @@ _: {
         state="''${XDG_STATE_HOME:-$HOME/.local/state}/vulnix"
         mkdir -p "$state"
 
-        # Scan the runtime closure only; build-time inputs are not installed.
         status=0
         vulnix --closure /run/current-system --json \
           --whitelist ${./vulnix-whitelist.toml} > "$state/scan.json" || status=$?
@@ -22,7 +21,6 @@ _: {
           exit "$status"
         fi
 
-        # TeX Live package names collide with unrelated products in NVD.
         jq '[.[] | select(.version | endswith("-tex") | not)
                  | {name, pname, cves: .affected_by, score: ([.cvssv3_basescore[]?] | max)}]
             | sort_by(-(.score // 0))' "$state/scan.json" > "$state/findings.json.new"
@@ -30,7 +28,6 @@ _: {
         jq -r '.[] | "\(.score // "-")\t\(.name)\t\(.cves | join(" "))"' \
           "$state/findings.json.new" | tee "$state/report.txt"
 
-        # Notify only about CVEs that the previous scan did not report.
         [[ -f $state/findings.json ]] || echo '[]' > "$state/findings.json"
         new="$(jq --slurpfile old "$state/findings.json" \
           '[.[] | .pname as $n | .cves[] | "\($n) \(.)"]

@@ -25,8 +25,6 @@
 
     programs.nh = {
       enable = true;
-      # `nh os switch --update` also refreshes nvfetcher sources, and
-      # `nh os update` is short for it.
       package = let
         wrapper = pkgs.writeShellApplication {
           name = "nh";

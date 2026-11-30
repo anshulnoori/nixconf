@@ -33,7 +33,6 @@ sf_pro_source() {
   download_apple "$directory/SF-Pro.dmg"
   7zz e -bd -y "-o$directory" "$directory/SF-Pro.dmg" SFProFonts.pkg >&2
   [[ -f $directory/SFProFonts.pkg && ! -L $directory/SFProFonts.pkg ]] || fail 'Expected SFProFonts.pkg is missing.'
-  # libarchive 3.8.10 rejects this xar installer, so 7-Zip reads the outer package.
   7zz l -ba -slt "$directory/SFProFonts.pkg" | grep '^Path = ' | cut -c8- >"$directory/installer-paths"
   for path in SFProFontsPackage.pkg/PackageInfo SFProFontsPackage.pkg/Payload; do
     [[ $(grep -Fxc "$path" "$directory/installer-paths") == 1 ]] || fail "Unexpected SF Pro installer layout: $path"

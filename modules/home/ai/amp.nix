@@ -9,7 +9,6 @@
     {config, ...}: {pkgs, ...}: {
       home.packages = [config.packages.amp-desktop pkgs.labwc pkgs.wlr-randr];
 
-      # The app owns amp-desktop-runner.service; it writes and enables the unit itself.
       systemd.user.services.amp-desktop-update = {
         Unit.Description = "Update the Amp desktop app";
         Service = {

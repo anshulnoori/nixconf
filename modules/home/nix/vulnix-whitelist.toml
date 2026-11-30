@@ -1,6 +1,3 @@
-# CVEs that NVD matches to a different product with the same name.
-# Each entry lists exact CVE IDs, so new CVEs for the package still report.
-
 ["ada"]
 cve = ["CVE-2024-9410"]
 comment = "Ada.cx Sentry configuration, not the Ada URL parser"

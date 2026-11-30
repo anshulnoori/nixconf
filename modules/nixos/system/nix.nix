@@ -13,7 +13,6 @@
         "https://afnix-hydra.s3-bulk-web.afnix.fr/"
         "https://hyprland.cachix.org"
         "https://nix-community.cachix.org"
-        # Prebuilt nix-cachyos-kernel kernels.
         "https://cache.lantian.pub/lantian"
       ];
       extra-trusted-public-keys = [

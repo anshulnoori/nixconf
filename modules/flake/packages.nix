@@ -88,8 +88,6 @@
       wayland
     ];
 
-    # Like the deb, updates replace current/ in place: the running app then sees its
-    # app.asar change, offers Relaunch to Update, and relaunches current/amp-desktop.
     ampDesktopUpdate = pkgs.writeShellApplication {
       name = "amp-desktop-update";
       runtimeInputs = [pkgs.coreutils pkgs.curl pkgs.gnused pkgs.libarchive pkgs.util-linux];
@@ -147,7 +145,6 @@
 
     ampDesktopLauncher = pkgs.writeShellApplication {
       name = "amp-desktop";
-      # The app runs gdbus to check for a StatusNotifier tray host.
       runtimeInputs = [pkgs.glib];
       text = ''
         data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/amp-desktop"

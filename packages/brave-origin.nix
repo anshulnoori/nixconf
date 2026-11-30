@@ -1,5 +1,4 @@
 # Adapted from nixpkgs' removed brave-origin package (pkgs/applications/networking/browsers/brave).
-# The source follows Brave's release channel through nvfetcher.
 {
   lib,
   stdenv,
@@ -169,7 +168,6 @@ in
           $out/share/icons/hicolor/''${size}x''${size}/apps/brave-origin.png
       done
 
-      # ANGLE loads this copy by absolute path; the NixOS loader finds ICDs under /run/opengl-driver.
       rm $out/${optDir}/libvulkan.so.1
       ln -s ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 $out/${optDir}/libvulkan.so.1
 
