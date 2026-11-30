@@ -8,26 +8,26 @@
 {
   brave-origin = {
     pname = "brave-origin";
-    version = "1.100.58";
+    version = "1.100.59";
     src = fetchurl {
-      url = "https://github.com/brave/brave-browser/releases/download/v1.100.58/brave-origin_1.100.58_amd64.deb";
-      sha256 = "sha256-TM7BTRt8Nkh+HYShyrQkq5TpO5S0F2IG5MEaMiE9xh0=";
+      url = "https://github.com/brave/brave-browser/releases/download/v1.100.59/brave-origin_1.100.59_amd64.deb";
+      sha256 = "sha256-zjilCvw0Sa6cMFEAYIxqurGjDIX3UZFRh718Y0src28=";
     };
   };
   proton-ge-aarch64 = {
     pname = "proton-ge-aarch64";
-    version = "GE-Proton11-12";
+    version = "GE-Proton11-15";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-12/GE-Proton11-12-aarch64.tar.gz";
-      sha256 = "sha256-y/heE6alAMtnR4gWILBh+szzyT4F4hAsa16ZLVqkTHg=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-aarch64.tar.gz";
+      sha256 = "sha256-yKp05Obl03Tzr2ASO3LurfmBtaQhay0hocW0S1B6MT8=";
     };
   };
   proton-ge-x86_64 = {
     pname = "proton-ge-x86_64";
-    version = "GE-Proton11-12";
+    version = "GE-Proton11-15";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-12/GE-Proton11-12-x86_64.tar.gz";
-      sha256 = "sha256-BZUVnkF8Pbv7fMOuDT7RWmF8xgeqI+91bqeQKdevXXA=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-x86_64.tar.gz";
+      sha256 = "sha256-0C/3daZAlD7b3qHZtlsPES6eWQ6zF5Cat/A4ihZs3rI=";
     };
   };
 }
