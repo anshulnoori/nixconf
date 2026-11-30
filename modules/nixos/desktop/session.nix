@@ -1,12 +1,13 @@
 {inputs, ...}: {
-  flake.modules.nixos.desktop = {pkgs, ...}: {
-    imports = [inputs.hyprland.nixosModules.default];
-
+  flake.modules.nixos.desktop = {pkgs, ...}: let
+    hyprlandPackages = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
+  in {
     programs.hyprland = {
       enable = true;
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland.overrideAttrs (previous: {
+      package = hyprlandPackages.hyprland.overrideAttrs (previous: {
         patches = (previous.patches or []) ++ [./hyprland-idle-inhibit.patch ./hyprland-focus-lifo.patch];
       });
+      portalPackage = hyprlandPackages.xdg-desktop-portal-hyprland;
       withUWSM = true;
       xwayland.enable = true;
     };
