@@ -1,6 +1,10 @@
-{inputs, ...}: {
-  flake.modules.nixos.base = {lib, ...}: {
-    imports = [inputs.lix-module.nixosModules.default];
+_: {
+  flake.modules.nixos.base = {
+    lib,
+    pkgs,
+    ...
+  }: {
+    nix.package = pkgs.lixPackageSets.git.lix;
 
     nix.settings = {
       auto-optimise-store = true;
@@ -27,7 +31,6 @@
       builtins.elem (lib.getName package) [
         "1password"
         "1password-cli"
-        "amp-cli"
         "bluebubbles"
         "cuda_nvml_dev"
         "discord-canary"
