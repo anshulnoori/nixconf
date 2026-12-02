@@ -49,42 +49,46 @@ _: {
       home = "/var/lib/synergy-dragon";
     };
 
-    systemd.services.synergy-dragon = {
-      description = "Synergy Dragon Alpha service";
-      after = ["network-online.target"];
-      wants = ["network-online.target"];
-      wantedBy = ["multi-user.target"];
-      startLimitIntervalSec = 60;
-      startLimitBurst = 5;
-      serviceConfig = {
-        Type = "exec";
-        User = "synergy-dragon";
-        Group = "synergy-dragon";
-        ExecStartPre = seed;
-        ExecStart = "${binaries}/synergy-dragon-launcher";
-        Restart = "on-failure";
-        RestartSec = 2;
-        RuntimeDirectory = "synergy-dragon";
-        RuntimeDirectoryMode = "0755";
-        StateDirectory = "synergy-dragon";
-        StateDirectoryMode = "0755";
-        ProtectSystem = "full";
-      };
-    };
+    systemd = {
+      tmpfiles.rules = ["L+ /usr/share/X11/xkb - - - - ${pkgs.xkeyboard-config}/share/X11/xkb"];
 
-    systemd.user.services."app-synergy\\x2ddragon" = {
-      description = "Synergy Dragon Alpha session agent";
-      aliases = ["synergy-dragon-agent.service"];
-      partOf = ["graphical-session.target"];
-      after = ["graphical-session.target"];
-      wantedBy = ["graphical-session.target"];
-      unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
-      environment.QT_PLUGIN_PATH = with pkgs.qt6; lib.makeSearchPath qtbase.qtPluginPrefix [qtbase qtwayland];
-      serviceConfig = {
-        Type = "exec";
-        ExecStart = "${binaries}/synergy-dragon-agent";
-        Restart = "on-failure";
-        RestartSec = 2;
+      services.synergy-dragon = {
+        description = "Synergy Dragon Alpha service";
+        after = ["network-online.target"];
+        wants = ["network-online.target"];
+        wantedBy = ["multi-user.target"];
+        startLimitIntervalSec = 60;
+        startLimitBurst = 5;
+        serviceConfig = {
+          Type = "exec";
+          User = "synergy-dragon";
+          Group = "synergy-dragon";
+          ExecStartPre = seed;
+          ExecStart = "${binaries}/synergy-dragon-launcher";
+          Restart = "on-failure";
+          RestartSec = 2;
+          RuntimeDirectory = "synergy-dragon";
+          RuntimeDirectoryMode = "0755";
+          StateDirectory = "synergy-dragon";
+          StateDirectoryMode = "0755";
+          ProtectSystem = "full";
+        };
+      };
+
+      user.services."app-synergy\\x2ddragon" = {
+        description = "Synergy Dragon Alpha session agent";
+        aliases = ["synergy-dragon-agent.service"];
+        partOf = ["graphical-session.target"];
+        after = ["graphical-session.target"];
+        wantedBy = ["graphical-session.target"];
+        unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
+        environment.QT_PLUGIN_PATH = with pkgs.qt6; lib.makeSearchPath qtbase.qtPluginPrefix [qtbase qtwayland];
+        serviceConfig = {
+          Type = "exec";
+          ExecStart = "${binaries}/synergy-dragon-agent";
+          Restart = "on-failure";
+          RestartSec = 2;
+        };
       };
     };
   };
