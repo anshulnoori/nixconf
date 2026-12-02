@@ -14,7 +14,11 @@ _: {
             "*.yml"
           ];
         };
-        shfmt.enable = true;
+        shfmt = {
+          enable = true;
+          indent_size = 2;
+          simplify = true;
+        };
       };
     };
 
