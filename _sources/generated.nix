@@ -17,18 +17,18 @@
   };
   proton-ge-aarch64 = {
     pname = "proton-ge-aarch64";
-    version = "GE-Proton11-15";
+    version = "GE-Proton11-16";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-aarch64.tar.gz";
-      sha256 = "sha256-yKp05Obl03Tzr2ASO3LurfmBtaQhay0hocW0S1B6MT8=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-aarch64.tar.gz";
+      sha256 = "sha256-HndfqQPgAjgpF8mgXKbTlrbTJ3ClwrtbRFeIMGPzsDI=";
     };
   };
   proton-ge-x86_64 = {
     pname = "proton-ge-x86_64";
-    version = "GE-Proton11-15";
+    version = "GE-Proton11-16";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-x86_64.tar.gz";
-      sha256 = "sha256-0C/3daZAlD7b3qHZtlsPES6eWQ6zF5Cat/A4ihZs3rI=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.tar.gz";
+      sha256 = "sha256-3EF+M/5hIW5puuA76hPMDbpilpCcTr/YsWXOYvAc320=";
     };
   };
   scape = {
