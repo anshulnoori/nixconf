@@ -39,6 +39,7 @@ _: {
         "objectbox-linux"
         "notion-calendar"
         "obsidian"
+        "scape"
         "sf-pro"
         "spotify"
         "steam"

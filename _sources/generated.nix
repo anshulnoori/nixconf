@@ -6,14 +6,6 @@
   dockerTools,
 }:
 {
-  brave-origin = {
-    pname = "brave-origin";
-    version = "1.100.59";
-    src = fetchurl {
-      url = "https://github.com/brave/brave-browser/releases/download/v1.100.59/brave-origin_1.100.59_amd64.deb";
-      sha256 = "sha256-zjilCvw0Sa6cMFEAYIxqurGjDIX3UZFRh718Y0src28=";
-    };
-  };
   notion-calendar = {
     pname = "notion-calendar";
     version = "1.144.0";
@@ -37,6 +29,15 @@
     src = fetchurl {
       url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-x86_64.tar.gz";
       sha256 = "sha256-0C/3daZAlD7b3qHZtlsPES6eWQ6zF5Cat/A4ihZs3rI=";
+    };
+  };
+  scape = {
+    pname = "scape";
+    version = "0.61.1185";
+    src = fetchurl {
+      url = "https://api.v2.scape.app/desktop/download?version=0.61.1185&platform=win32&arch=x64";
+      name = "Scape-0.61.1185-Setup.exe";
+      sha256 = "sha256-YSgoFbueZ3zqk1+O5wqx5nCibjViTUEc5r/pMnOkwBg=";
     };
   };
 }

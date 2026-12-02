@@ -11,6 +11,7 @@ src.cmd = 'curl -fsS --proto =https https://calendar-desktop-release.notion-stat
 fetch.url = "https://calendar-desktop-release.notion-static.com/Notion%20Calendar-darwin-x64-$ver.zip"
 url.name = "notion-calendar-darwin-x64-$ver.zip"
 
-[brave-origin]
-src.cmd = "curl -fsSL --proto =https https://versions.brave.com/latest/origin-release-linux-x64.version"
-fetch.url = "https://github.com/brave/brave-browser/releases/download/v$ver/brave-origin_$ver_amd64.deb"
+[scape]
+src.cmd = 'curl -fsS --proto =https -o /dev/null -w %{redirect_url} "https://api.v2.scape.app/desktop/download?platform=win32&arch=x64" | sed -E "s|.*/Scape-([0-9.]+)-Setup[.]exe.*|\1|"'
+fetch.url = "https://api.v2.scape.app/desktop/download?version=$ver&platform=win32&arch=x64"
+url.name = "Scape-$ver-Setup.exe"
