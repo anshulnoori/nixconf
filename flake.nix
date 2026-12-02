@@ -84,8 +84,16 @@
 
     monorepo = {
       url = "git+https://github.com/anshulnoori/monorepo.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.namespace-devbox-release.follows = "namespace-devbox-release";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        namespace-devbox-release.follows = "namespace-devbox-release";
+        nix-cachyos-kernel.follows = "nix-cachyos-kernel";
+        disko.follows = "disko";
+        flake-parts.follows = "flake-parts";
+        import-tree.follows = "import-tree";
+        git-hooks-nix.follows = "git-hooks-nix";
+        treefmt-nix.follows = "treefmt-nix";
+      };
     };
 
     delta = {

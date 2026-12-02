@@ -3,6 +3,7 @@
     imports = [inputs.stylix.nixosModules.stylix];
     stylix = {
       enable = true;
+      enableReleaseChecks = false;
       base16Scheme = "${inputs.stylix.inputs.tinted-schemes}/base16/gruvbox-dark-hard.yaml";
       polarity = "dark";
       fonts = {

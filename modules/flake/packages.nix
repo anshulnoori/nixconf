@@ -4,8 +4,6 @@
     system,
     ...
   }: let
-    commitizen = pkgs.commitizen.overridePythonAttrs (_: {doCheck = false;});
-
     branchNameCheck = pkgs.writeShellApplication {
       name = "check-branch-name";
       runtimeInputs = [pkgs.gitMinimal];
@@ -201,8 +199,7 @@
     packages =
       {
         check-branch-name = branchNameCheck;
-        inherit commitizen;
-        inherit (pkgs) nvfetcher;
+        inherit (pkgs) commitizen nvfetcher;
         proton-ge = pkgs.callPackage ../../packages/proton-ge.nix {};
         orb-tools = pkgs.buildEnv {
           name = "nixconf-orb-tools";
@@ -224,7 +221,7 @@
         meta.description = "Validate a Git branch name";
       };
       commitizen = {
-        program = lib.getExe commitizen;
+        program = lib.getExe pkgs.commitizen;
         meta.description = "Validate Conventional Commits";
       };
       gitleaks = {
