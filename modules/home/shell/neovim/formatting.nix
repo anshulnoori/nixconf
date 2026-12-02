@@ -11,11 +11,7 @@ _: {
               return { lsp_format = "fallback", timeout_ms = 3000 }
             end
           '';
-          formatters = {
-            alejandra.command = "alejandra";
-            biome.command = "biome";
-            ocamlformat.command = "ocamlformat";
-          };
+          formatters.biome.command = "biome";
           formatters_by_ft = {
             astro = ["biome"];
             css = ["biome"];

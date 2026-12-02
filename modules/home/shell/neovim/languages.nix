@@ -77,14 +77,7 @@ _: {
 
     filetype = {
       filename = {
-        ".babelrc" = "json";
-        ".editorconfig" = "editorconfig";
         ".env" = "sh";
-        ".eslintrc" = "json";
-        ".gitconfig" = "gitconfig";
-        ".gitignore" = "gitignore";
-        ".npmrc" = "dosini";
-        ".prettierrc" = "json";
       };
       pattern.".*%.env%..*" = "sh";
     };

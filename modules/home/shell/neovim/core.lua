@@ -14,9 +14,6 @@ for _, key in ipairs({ "j", "<Down>", "k", "<Up>" }) do
     { expr = true }
   )
 end
-for key, direction in pairs({ h = "Left", j = "Lower", k = "Upper", l = "Right" }) do
-  map("n", "<C-" .. key .. ">", "<C-w>" .. key, "Go to " .. direction .. " Window", { remap = true })
-end
 for key, command in pairs({
   Up = "resize +2",
   Down = "resize -2",
@@ -108,7 +105,9 @@ for key, severity in pairs({ d = false, e = "ERROR", w = "WARN" }) do
       vim.diagnostic.jump({
         count = count * vim.v.count1,
         severity = severity and vim.diagnostic.severity[severity] or nil,
-        float = true,
+        on_jump = function(_, bufnr)
+          vim.diagnostic.open_float({ scope = "cursor", bufnr = bufnr, focus = false })
+        end,
       })
     end, (count == 1 and "Next " or "Prev ") .. (severity or "Diagnostic"))
   end

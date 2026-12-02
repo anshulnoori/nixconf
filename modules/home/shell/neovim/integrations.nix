@@ -6,7 +6,6 @@ _: {
   }: {
     programs.nvf.settings.vim = {
       startPlugins = [
-        pkgs.vimPlugins.nvim-nio
         pkgs.vimPlugins.smart-splits-nvim
         pkgs.vimPlugins.texpresso-vim
         pkgs.vimPlugins.vimtex

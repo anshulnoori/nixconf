@@ -8,6 +8,23 @@ _: {
       debugger.nvim-dap = {
         enable = true;
         ui.enable = true;
+        mappings = {
+          continue = null;
+          restart = null;
+          terminate = null;
+          runLast = null;
+          toggleRepl = null;
+          hover = null;
+          toggleBreakpoint = null;
+          runToCursor = null;
+          stepInto = null;
+          stepOut = null;
+          stepOver = null;
+          stepBack = null;
+          goUp = null;
+          goDown = null;
+          toggleDapUI = null;
+        };
       };
       utility.preview.markdownPreview.enable = true;
       luaConfigRC.workflow = lib.hm.dag.entryAfter ["mappings"] (builtins.readFile ./workflow.lua);

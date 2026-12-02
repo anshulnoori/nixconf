@@ -75,7 +75,6 @@
         passthru = (old.passthru or {}) // {inherit placeholder;};
       });
     package = mkPackage [
-      pkgs._1password-cli
       pkgs.curl
     ];
     testToken = "test-minuet-token";

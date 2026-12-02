@@ -31,7 +31,28 @@ _: {
             symbols = null;
           };
         };
-        formatOnSave = false;
+        mappings = {
+          goToDefinition = null;
+          goToDeclaration = null;
+          goToType = null;
+          listImplementations = null;
+          listReferences = null;
+          nextDiagnostic = null;
+          previousDiagnostic = null;
+          openDiagnosticFloat = null;
+          documentHighlight = null;
+          listDocumentSymbols = null;
+          addWorkspaceFolder = null;
+          removeWorkspaceFolder = null;
+          listWorkspaceFolders = null;
+          listWorkspaceSymbols = null;
+          hover = null;
+          signatureHelp = null;
+          renameSymbol = null;
+          codeAction = null;
+          format = null;
+          toggleFormatOnSave = null;
+        };
         inlayHints.enable = true;
         servers = {
           nixd = {
@@ -209,23 +230,10 @@ _: {
             end
           '';
         }
-        {
-          event = ["LspAttach"];
-          desc = "Render Tailwind colors with Neovim's native LSP support";
-          callback = mkLuaInline ''
-            function(args)
-              local client = vim.lsp.get_client_by_id(args.data.client_id)
-              if not client or client.name ~= "tailwindcss" then
-                return
-              end
-
-              if client:supports_method("textDocument/documentColor", args.buf) then
-                vim.lsp.document_color.enable(true, { bufnr = args.buf }, { style = "virtual" })
-              end
-            end
-          '';
-        }
       ];
+      luaConfigRC.document-color = ''
+        vim.lsp.document_color.enable(true, nil, { style = "virtual" })
+      '';
     };
   };
 }

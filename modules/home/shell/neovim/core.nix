@@ -4,7 +4,7 @@
     pkgs,
     ...
   }: {
-    imports = [inputs.nvf.homeManagerModules.default];
+    imports = [inputs.nvf.homeModules.default];
 
     programs.nvf = {
       enable = true;
@@ -130,7 +130,7 @@
                 end
                 map({ "n", "x" }, "<leader>ghs", ":Gitsigns stage_hunk<cr>", "Stage Hunk")
                 map({ "n", "x" }, "<leader>ghr", ":Gitsigns reset_hunk<cr>", "Reset Hunk")
-                for key, action in pairs({ ghS = "stage_buffer", ghu = "undo_stage_hunk", ghR = "reset_buffer", ghp = "preview_hunk_inline", ghB = "blame", ghd = "diffthis" }) do
+                for key, action in pairs({ ghS = "stage_buffer", ghR = "reset_buffer", ghp = "preview_hunk_inline", ghB = "blame", ghd = "diffthis" }) do
                   map("n", "<leader>" .. key, gs[action], action)
                 end
                 map("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame Line")
@@ -141,9 +141,21 @@
           };
         };
         binds.whichKey.enable = true;
-        notes.todo-comments.enable = true;
+        notes.todo-comments = {
+          enable = true;
+          mappings = {
+            quickFix = null;
+            telescope = null;
+            trouble = null;
+          };
+        };
         luaConfigRC.editor-interaction = lib.hm.dag.entryAfter ["mappings"] (builtins.readFile ./core.lua);
       };
     };
+  };
+
+  flake.modules.homeManager.desktop.xdg.desktopEntries.nvim = {
+    name = "Neovim";
+    noDisplay = true;
   };
 }
