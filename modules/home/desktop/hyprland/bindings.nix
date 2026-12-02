@@ -37,6 +37,7 @@ _: {
     hl.bind("SUPER + K", hl.dsp.exec_cmd("wlr-which-key --initial-keys k"))
     hl.bind("SUPER + I", hl.dsp.exec_cmd("wlr-which-key --initial-keys i"))
     hl.bind("SUPER + W", hl.dsp.exec_cmd("wlr-which-key --initial-keys w"))
+    hl.bind("SUPER + N", hl.dsp.exec_cmd("wlr-which-key --initial-keys n"))
     hl.bind("SUPER + C", send_shortcut_once("CTRL", "Insert"), { description = "Universal copy" })
     hl.bind("SUPER + V", send_shortcut_once("SHIFT", "Insert"), { description = "Universal paste" })
     hl.bind("SUPER + X", send_shortcut_once("CTRL", "X"), { description = "Universal cut" })

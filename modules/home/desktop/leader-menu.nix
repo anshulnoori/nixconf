@@ -157,6 +157,22 @@ _: {
               ];
             }
             {
+              key = "n";
+              desc = "Notifications";
+              submenu = [
+                {
+                  key = "r";
+                  desc = "Restore last";
+                  cmd = "makoctl restore";
+                }
+                {
+                  key = "h";
+                  desc = "History";
+                  cmd = "nixconf-notifications";
+                }
+              ];
+            }
+            {
               key = "w";
               desc = "Window";
               submenu = [
