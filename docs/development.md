@@ -104,11 +104,9 @@ Commit the changed `flake.lock` and `_sources/` afterwards as
 
 ### Update sources and CI
 
-Proton GE and Brave Origin use `nvfetcher.toml` and generated files under
-`_sources/`. Refresh them with `nix run .#nvfetcher`. Brave Origin follows
-Brave's stable release endpoint and installs the official `.deb` through
-`packages/brave-origin.nix`, because nixpkgs removed its package. Brave's
-updater does not run on Linux, so new releases arrive only through this refresh.
+Proton GE uses `nvfetcher.toml` and generated files under
+`_sources/`. Refresh them with `nix run .#nvfetcher`. Brave Origin comes from
+nixpkgs, so new releases arrive through `nix flake update`.
 Notion Calendar also follows its latest release through `nvfetcher.toml`.
 `packages/notion-calendar` patches Notion's macOS app for Linux and runs it
 with the nixpkgs Electron of the same major version. A build stops when a new

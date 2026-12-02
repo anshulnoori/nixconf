@@ -11,7 +11,7 @@ _: {
     };
 
     homeManager.desktop = {pkgs, ...}: {
-      home.packages = [(pkgs.callPackage ../../../packages/brave-origin.nix {})];
+      home.packages = [pkgs.brave-origin];
       home.sessionVariables.BROWSER = "brave-origin";
     };
   };
