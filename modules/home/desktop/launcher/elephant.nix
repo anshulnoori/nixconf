@@ -14,18 +14,7 @@ _: {
       osConfig.system.path
     ];
 
-    services.elephant = {
-      enable = true;
-      settings.providers.default = [
-        "desktopapplications"
-        "files"
-        "clipboard"
-        "symbols"
-        "calc"
-        "websearch"
-        "providerlist"
-      ];
-    };
+    services.elephant.enable = true;
 
     xdg.configFile = {
       "elephant/calc.toml".source = toml.generate "elephant-calc.toml" {
@@ -35,6 +24,15 @@ _: {
         show_actions = false;
         only_search_title = true;
         history = false;
+      };
+      "elephant/websearch.toml".source = toml.generate "elephant-websearch.toml" {
+        entries = [
+          {
+            name = "Search";
+            default = true;
+            url = "https://duckduckgo.com/?q=%TERM%";
+          }
+        ];
       };
       "elephant/symbols.toml".source = toml.generate "elephant-symbols.toml" {
         command = "wl-copy";

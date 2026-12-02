@@ -1,7 +1,6 @@
 _: {
   flake.modules.homeManager.desktop.services.walker = {
     enable = true;
-    enableElephantIntegration = true;
     systemd.enable = true;
     settings = {
       force_keyboard_focus = true;

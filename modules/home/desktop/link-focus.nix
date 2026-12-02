@@ -1,8 +1,15 @@
 _: {
-  flake.modules.homeManager.desktop = {pkgs, ...}: let
+  flake.modules.homeManager.desktop = {
+    osConfig,
+    pkgs,
+    ...
+  }: let
     focusAndOpen = pkgs.writeShellApplication {
       name = "focus-and-open";
-      runtimeInputs = [pkgs.jq];
+      runtimeInputs = [
+        osConfig.programs.hyprland.package
+        pkgs.jq
+      ];
       text = ''
         class=$1
         shift

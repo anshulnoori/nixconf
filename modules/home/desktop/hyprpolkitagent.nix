@@ -2,11 +2,13 @@ _: {
   flake.modules.homeManager.desktop = {
     services.hyprpolkitagent.enable = true;
 
-    xdg.configFile."hypr/application-style.conf".text = ''
-      roundness = 0
-      border_width = 2
-      reduce_motion = true
-    '';
+    programs.hyprtoolkit = {
+      enable = true;
+      settings = {
+        rounding_large = 0;
+        rounding_small = 0;
+      };
+    };
 
     wayland.windowManager.hyprland.settings.window_rule = [
       {

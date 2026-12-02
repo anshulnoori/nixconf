@@ -65,10 +65,10 @@ _: {
               notify "Laptop display unchanged" "It is the only active display"
               exit 1
             fi
-            hyprctl keyword monitor "$internal,disable" >/dev/null
+            hyprctl eval "hl.monitor({ output = \"$internal\", disabled = true })" >/dev/null
             notify "Laptop display disabled"
           else
-            hyprctl keyword monitor "$internal,preferred,auto,auto" >/dev/null
+            hyprctl eval "hl.monitor({ output = \"$internal\", mode = \"preferred\", position = \"auto\", scale = \"auto\" })" >/dev/null
             notify "Laptop display enabled"
           fi
         }
@@ -80,12 +80,12 @@ _: {
           flag="$runtime_dir/nixconf-display-mirrored"
 
           if [[ -e "$flag" ]]; then
-            hyprctl keyword monitor "$external,preferred,auto,auto" >/dev/null
+            hyprctl eval "hl.monitor({ output = \"$external\", mode = \"preferred\", position = \"auto\", scale = \"auto\" })" >/dev/null
             rm -f "$flag"
             notify "Display mirroring disabled"
           else
-            hyprctl keyword monitor "$internal,preferred,auto,auto" >/dev/null
-            hyprctl keyword monitor "$external,preferred,auto,1,mirror,$internal" >/dev/null
+            hyprctl eval "hl.monitor({ output = \"$internal\", mode = \"preferred\", position = \"auto\", scale = \"auto\" })" >/dev/null
+            hyprctl eval "hl.monitor({ output = \"$external\", mode = \"preferred\", position = \"auto\", scale = 1, mirror = \"$internal\" })" >/dev/null
             touch "$flag"
             notify "Display mirroring enabled" "$external mirrors $internal"
           fi

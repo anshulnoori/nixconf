@@ -1,4 +1,15 @@
 _: {
+  flake.modules.homeManager.desktop.wayland.windowManager.hyprland.extraConfig = ''
+    hl.on("window.open", function(window)
+      local min_size = window.min_size
+      if window.class == "brave-origin" and min_size and min_size.x < 450 then
+        hl.dispatch(hl.dsp.window.float({ action = "set", window = window }))
+        hl.dispatch(hl.dsp.window.resize({ x = 600, y = 720, window = window }))
+        hl.dispatch(hl.dsp.window.center({ window = window }))
+      end
+    end)
+  '';
+
   flake.modules.homeManager.desktop.wayland.windowManager.hyprland.settings = {
     window_rule = [
       {
@@ -12,15 +23,6 @@ _: {
       {
         match.fullscreen = true;
         opacity = "1.0 override";
-      }
-      {
-        match = {
-          class = "^brave-origin$";
-          initial_title = "^Untitled - Brave Origin$";
-        };
-        float = true;
-        center = 1;
-        size = [600 720];
       }
       {
         match.title = "^(Open|Save) (File|Folder)$";
@@ -53,12 +55,10 @@ _: {
       {
         match.namespace = "walker";
         no_anim = true;
-        animation = "none";
       }
       {
         match.namespace = "wlr_which_key";
         no_anim = true;
-        animation = "none";
       }
     ];
   };

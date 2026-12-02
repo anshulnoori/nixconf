@@ -29,9 +29,9 @@ _: {
 
         mode="''${1:-smart}"
         case "$mode" in
-          region | windows | smart | fullscreen) ;;
+          region | smart | fullscreen) ;;
           *)
-            printf 'Usage: capture-screenshot <region|windows|smart|fullscreen>\n' >&2
+            printf 'Usage: capture-screenshot <region|smart|fullscreen>\n' >&2
             exit 2
             ;;
         esac

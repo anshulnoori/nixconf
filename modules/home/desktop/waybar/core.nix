@@ -2,10 +2,7 @@ _: {
   flake.modules.homeManager.desktop = _: {
     programs.waybar = {
       enable = true;
-      systemd = {
-        enable = true;
-        targets = ["graphical-session.target"];
-      };
+      systemd.enable = true;
       settings.mainBar = {
         layer = "top";
         position = "top";

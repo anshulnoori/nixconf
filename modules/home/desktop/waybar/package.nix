@@ -3,12 +3,6 @@
     programs.waybar.package = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar.overrideAttrs (old: {
       mesonFlags = (pkgs.lib.remove "-Dcava=enabled" old.mesonFlags) ++ ["-Dcava=disabled"];
       patches = (old.patches or []) ++ [./tray-text.patch ./group-reveal-signal.patch];
-      postPatch =
-        (old.postPatch or "")
-        + ''
-          substituteInPlace test/utils/meson.build \
-            --replace-fail "'sleeper_thread.cpp'," ""
-        '';
     });
   };
 }

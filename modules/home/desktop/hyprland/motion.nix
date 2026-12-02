@@ -1,6 +1,5 @@
 _: {
   flake.modules.homeManager.desktop.wayland.windowManager.hyprland = {
-    importantPrefixes = ["curve"];
     settings = {
       curve = [
         {

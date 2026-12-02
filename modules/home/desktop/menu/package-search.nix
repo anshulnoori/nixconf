@@ -1,11 +1,15 @@
 _: {
-  flake.modules.homeManager.desktop = {pkgs, ...}: let
+  flake.modules.homeManager.desktop = {
+    osConfig,
+    pkgs,
+    ...
+  }: let
     packageSearch = pkgs.writeShellApplication {
       name = "nixpkgs-package-search";
       runtimeInputs = [
         pkgs.fzf
         pkgs.jq
-        pkgs.nix
+        osConfig.nix.package
         pkgs.nix-search-tv
       ];
       text = ''

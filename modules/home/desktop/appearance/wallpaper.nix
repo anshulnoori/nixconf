@@ -84,9 +84,9 @@
       home.packages = [wallpaperControl];
 
       home.activation.initializeWallpaper = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        $DRY_RUN_CMD mkdir -p ${lib.escapeShellArg (builtins.dirOf wallpaperState)}
+        run mkdir -p ${lib.escapeShellArg (builtins.dirOf wallpaperState)}
         if [[ ! -e ${lib.escapeShellArg wallpaperState} ]]; then
-          $DRY_RUN_CMD ln -sfn ${lib.escapeShellArg "${config.xdg.dataHome}/wallpapers/gruvbox/flexoki-orb.png"} ${lib.escapeShellArg wallpaperState}
+          run ln -sfn ${lib.escapeShellArg "${config.xdg.dataHome}/wallpapers/gruvbox/flexoki-orb.png"} ${lib.escapeShellArg wallpaperState}
         fi
       '';
 

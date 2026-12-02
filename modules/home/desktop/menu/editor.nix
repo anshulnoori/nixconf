@@ -29,7 +29,7 @@ _: {
           hyprland)
             title=Hyprland
             file=modules/home/desktop/hyprland/configuration.nix
-            pattern='hl.config'
+            pattern='config = {'
             ;;
           waybar)
             title=Waybar
@@ -49,7 +49,7 @@ _: {
           monitor-scaling | displays)
             title=Displays
             file=modules/home/desktop/hyprland/configuration.nix
-            pattern='hl.monitor'
+            pattern='monitor ='
             ;;
           graphics)
             title=Graphics

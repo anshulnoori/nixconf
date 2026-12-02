@@ -21,22 +21,18 @@ _: {
 
         for argument in "$@"; do
           case "$argument" in
-            region | windows | smart | fullscreen) mode="$argument" ;;
+            region | smart | fullscreen) mode="$argument" ;;
             --keep-freeze) keep_freeze=true ;;
             --match-monitor) match_monitor=true ;;
             *)
-              printf 'Usage: capture-region-pick [region|windows|smart|fullscreen] [--keep-freeze] [--match-monitor]\n' >&2
+              printf 'Usage: capture-region-pick [region|smart|fullscreen] [--keep-freeze] [--match-monitor]\n' >&2
               exit 2
               ;;
           esac
         done
 
-        get_rectangles() {
-          local active_workspace
-
-          active_workspace="$(hyprctl monitors -j | jq -r '.[] | select(.focused).activeWorkspace.id')"
-          hyprctl monitors -j | jq -r --arg workspace "$active_workspace" '
-            .[] | select(.activeWorkspace.id == ($workspace | tonumber)) |
+        monitor_geometry="$(cat <<'JQ'
+          def geometry:
             .x as $x | .y as $y |
             (.width / .scale | floor) as $w |
             (.height / .scale | floor) as $h |
@@ -44,7 +40,16 @@ _: {
               "\($x),\($y) \($h)x\($w)"
             else
               "\($x),\($y) \($w)x\($h)"
-            end
+            end;
+        JQ
+        )"
+
+        get_rectangles() {
+          local active_workspace
+
+          active_workspace="$(hyprctl monitors -j | jq -r '.[] | select(.focused).activeWorkspace.id')"
+          hyprctl monitors -j | jq -r --arg workspace "$active_workspace" "$monitor_geometry"'
+            .[] | select(.activeWorkspace.id == ($workspace | tonumber)) | geometry
           '
           hyprctl clients -j | jq -r --arg workspace "$active_workspace" '
             .[] | select(.workspace.id == ($workspace | tonumber)) |
@@ -72,22 +77,8 @@ _: {
             freeze_screen
             selection="$(slurp 2>/dev/null || true)"
             ;;
-          windows)
-            freeze_screen
-            selection="$(get_rectangles | slurp -r 2>/dev/null || true)"
-            ;;
           fullscreen)
-            selection="$(hyprctl monitors -j | jq -r '
-              .[] | select(.focused) |
-              .x as $x | .y as $y |
-              (.width / .scale | floor) as $w |
-              (.height / .scale | floor) as $h |
-              if .transform % 2 == 1 then
-                "\($x),\($y) \($h)x\($w)"
-              else
-                "\($x),\($y) \($w)x\($h)"
-              end
-            ')"
+            selection="$(hyprctl monitors -j | jq -r "$monitor_geometry"'.[] | select(.focused) | geometry')"
             ;;
           smart)
             rectangles="$(get_rectangles)"
@@ -128,18 +119,8 @@ _: {
 
         if [[ "$match_monitor" == true ]]; then
           monitor="$(hyprctl monitors -j | jq -r \
-            --arg geometry "$selection" '
-              .[] |
-              .x as $x | .y as $y |
-              (.width / .scale | floor) as $w |
-              (.height / .scale | floor) as $h |
-              (if .transform % 2 == 1 then
-                "\($x),\($y) \($h)x\($w)"
-              else
-                "\($x),\($y) \($w)x\($h)"
-              end) as $monitor_geometry |
-              select($monitor_geometry == $geometry) |
-              .name
+            --arg geometry "$selection" "$monitor_geometry"'
+              .[] | select(geometry == $geometry) | .name
             ' | head -n 1)"
 
           if [[ -n "$monitor" ]]; then

@@ -195,7 +195,6 @@ _: {
       {
         match.namespace = "nixconf-boot-splash";
         no_anim = true;
-        animation = "none";
       }
     ];
     wayland.windowManager.hyprland.extraConfig = ''
