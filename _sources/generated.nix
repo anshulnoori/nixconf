@@ -14,6 +14,15 @@
       sha256 = "sha256-zjilCvw0Sa6cMFEAYIxqurGjDIX3UZFRh718Y0src28=";
     };
   };
+  notion-calendar = {
+    pname = "notion-calendar";
+    version = "1.144.0";
+    src = fetchurl {
+      url = "https://calendar-desktop-release.notion-static.com/Notion%20Calendar-darwin-x64-1.144.0.zip";
+      name = "notion-calendar-darwin-x64-1.144.0.zip";
+      sha256 = "sha256-64XX74/zuGADxn7EyP1aB1DPcxo98QmsrhJoOHfxgMc=";
+    };
+  };
   proton-ge-aarch64 = {
     pname = "proton-ge-aarch64";
     version = "GE-Proton11-15";

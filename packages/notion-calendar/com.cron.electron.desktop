@@ -1,0 +1,18 @@
+[Desktop Entry]
+Name=Notion Calendar
+GenericName=Calendar
+Comment=Your calendar, tasks, and schedule in one place
+Exec=notion-calendar %U
+TryExec=notion-calendar
+Icon=notion-calendar
+Type=Application
+Categories=Office;Calendar;
+Keywords=notion;calendar;tasks;schedule;cron;
+MimeType=x-scheme-handler/cron;text/calendar;
+StartupNotify=true
+StartupWMClass=com.cron.electron
+Actions=Open;
+
+[Desktop Action Open]
+Name=Open Calendar
+Exec=notion-calendar

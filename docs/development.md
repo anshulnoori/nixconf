@@ -109,6 +109,11 @@ Proton GE and Brave Origin use `nvfetcher.toml` and generated files under
 Brave's stable release endpoint and installs the official `.deb` through
 `packages/brave-origin.nix`, because nixpkgs removed its package. Brave's
 updater does not run on Linux, so new releases arrive only through this refresh.
+Notion Calendar also follows its latest release through `nvfetcher.toml`.
+`packages/notion-calendar` patches Notion's macOS app for Linux and runs it
+with the nixpkgs Electron of the same major version. A build stops when a new
+release changes that major version or the code a patch matches; update
+`electron` or `patch-app.mjs` in that directory.
 The ARM check packages ARM binaries without executing them. Amp keeps its separate self-updater:
 Nix pins its bootstrap, not the mutable executable under `~/.amp/bin`.
 

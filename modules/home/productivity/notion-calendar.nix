@@ -1,6 +1,6 @@
-{inputs, ...}: {
+_: {
   flake.modules.homeManager.desktop = {pkgs, ...}: let
-    notionCalendar = inputs.monorepo.packages.${pkgs.stdenv.hostPlatform.system}.notion-calendar;
+    notionCalendar = pkgs.callPackage ../../../packages/notion-calendar {};
   in {
     home.packages = [notionCalendar];
 

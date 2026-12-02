@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -n ${XDG_RUNTIME_DIR:-} ]]; then
+  state_directory="$XDG_RUNTIME_DIR/notion-calendar"
+else
+  state_directory="${TMPDIR:-/tmp}/notion-calendar-$UID"
+fi
+
+state_file="$state_directory/waybar.json"
+pid_file="$state_directory/pid"
+offline='{"text":"󰃭","tooltip":"Notion Calendar is not running","class":"offline","alt":"offline"}'
+
+running_pid() {
+  local argument
+  local pid
+
+  [[ -r $pid_file ]] || return 1
+  IFS= read -r pid <"$pid_file" || return 1
+  [[ $pid =~ ^[0-9]+$ && -r /proc/$pid/cmdline ]] || return 1
+
+  while IFS= read -r -d '' argument; do
+    if [[ $argument == @notionCalendarAsar@ ]]; then
+      printf '%s\n' "$pid"
+      return 0
+    fi
+  done <"/proc/$pid/cmdline"
+
+  return 1
+}
+
+read_state() {
+  if running_pid >/dev/null && [[ -r $state_file ]]; then
+    @coreutils@/bin/cat "$state_file"
+  else
+    printf '%s\n' "$offline"
+  fi
+}
+
+case "${1:-}" in
+  --activate)
+    if pid=$(running_pid) && kill -USR1 "$pid" 2>/dev/null; then
+      exit 0
+    fi
+    exec @notionCalendar@
+    ;;
+  --follow)
+    previous=
+    while true; do
+      current=$(read_state)
+      if [[ $current != "$previous" ]]; then
+        printf '%s\n' "$current"
+        previous=$current
+      fi
+      @coreutils@/bin/sleep 1
+    done
+    ;;
+  --menu)
+    if ! pid=$(running_pid); then
+      printf '%s\n' 'Notion Calendar is not running.' >&2
+      exit 1
+    fi
+    kill -USR2 "$pid"
+    ;;
+  --open)
+    exec @notionCalendar@
+    ;;
+  "")
+    read_state
+    ;;
+  *)
+    printf 'usage: %s [--activate|--follow|--menu|--open]\n' "${0##*/}" >&2
+    exit 2
+    ;;
+esac

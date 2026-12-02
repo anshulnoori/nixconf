@@ -417,15 +417,16 @@ package set. Add proprietary NVIDIA modules only after the GPU is installed.
 
 ## Monorepo packages
 
-| Package         | Constraint                                                           |
-| --------------- | -------------------------------------------------------------------- |
-| Notion Calendar | Use the tested Electron package from the pinned application monorepo |
-| Mail client     | Add only when its source and runtime contracts are ready             |
-| TTFX            | Add a local package only if the pinned nixpkgs does not provide it   |
+| Package     | Constraint                                                         |
+| ----------- | ------------------------------------------------------------------ |
+| Mail client | Add only when its source and runtime contracts are ready           |
+| TTFX        | Add a local package only if the pinned nixpkgs does not provide it |
 
-The application monorepo is one normal root flake input. Notion Calendar's helper
-streams calendar state to Waybar over a Unix socket; Waybar opens the app on
-left-click and its menu on right-click. The custom mail client remains deferred
+The application monorepo is one normal root flake input. Notion Calendar is
+packaged locally in `packages/notion-calendar` and follows upstream releases
+through nvfetcher. Its helper streams calendar state to Waybar over a Unix
+socket; Waybar opens the app on left-click and its menu on right-click. The
+custom mail client remains deferred
 until its source and runtime contracts are ready.
 
 ## Explicit exclusions

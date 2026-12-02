@@ -14,6 +14,21 @@
         },
         "version": "1.100.59"
     },
+    "notion-calendar": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "notion-calendar",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": "notion-calendar-darwin-x64-1.144.0.zip",
+            "sha256": "sha256-64XX74/zuGADxn7EyP1aB1DPcxo98QmsrhJoOHfxgMc=",
+            "type": "url",
+            "url": "https://calendar-desktop-release.notion-static.com/Notion%20Calendar-darwin-x64-1.144.0.zip"
+        },
+        "version": "1.144.0"
+    },
     "proton-ge-aarch64": {
         "cargoLock": null,
         "date": null,
