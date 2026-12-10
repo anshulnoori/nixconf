@@ -6,7 +6,7 @@ _: {
   }: let
     upgrade = pkgs.writeShellApplication {
       name = "nixconf-auto-upgrade";
-      runtimeInputs = [config.nix.package config.programs.nh.package pkgs.coreutils pkgs.git pkgs.libnotify pkgs.util-linux];
+      runtimeInputs = [config.nix.package config.programs.nh.package pkgs.coreutils pkgs.curl pkgs.git pkgs.libnotify pkgs.util-linux];
       text = ''
         user=mvs
         uid=$(id -u "$user")
@@ -20,7 +20,7 @@ _: {
 
         cd /etc/nixos
         if [[ $(as_user git branch --show-current) != master ]] ||
-          [[ -n $(as_user git status --porcelain -- . ':!flake.lock' ':!_sources') ]]; then
+          [[ -n $(as_user git status --porcelain -- . ':(exclude)flake.lock' ':(exclude)_sources') ]]; then
           notify "System update skipped" "/etc/nixos is not a clean master checkout."
           exit 0
         fi
