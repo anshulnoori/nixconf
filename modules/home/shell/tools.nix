@@ -2,6 +2,7 @@ _: {
   flake.modules.homeManager.base = {pkgs, ...}: {
     home.packages = with pkgs; [
       asciinema
+      devenv
       gron
       htmlq
       hyperfine
