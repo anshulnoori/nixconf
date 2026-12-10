@@ -17,27 +17,27 @@
   };
   proton-ge-aarch64 = {
     pname = "proton-ge-aarch64";
-    version = "GE-Proton11-16";
+    version = "GE-Proton11-17";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-aarch64.tar.gz";
-      sha256 = "sha256-HndfqQPgAjgpF8mgXKbTlrbTJ3ClwrtbRFeIMGPzsDI=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-aarch64.tar.gz";
+      sha256 = "sha256-fh20676ljwJAZScDxY7DLZxtxX+WUKJnCQYpXz2Re8w=";
     };
   };
   proton-ge-x86_64 = {
     pname = "proton-ge-x86_64";
-    version = "GE-Proton11-16";
+    version = "GE-Proton11-17";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.tar.gz";
-      sha256 = "sha256-3EF+M/5hIW5puuA76hPMDbpilpCcTr/YsWXOYvAc320=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-x86_64.tar.gz";
+      sha256 = "sha256-LqhWt4WF2iaFgJUAHC9B2q5LQYwCTSaqdS57Jg/pTHg=";
     };
   };
   scape = {
     pname = "scape";
-    version = "0.61.1185";
+    version = "0.61.1427";
     src = fetchurl {
-      url = "https://api.v2.scape.app/desktop/download?version=0.61.1185&platform=win32&arch=x64";
-      name = "Scape-0.61.1185-Setup.exe";
-      sha256 = "sha256-YSgoFbueZ3zqk1+O5wqx5nCibjViTUEc5r/pMnOkwBg=";
+      url = "https://api.v2.scape.app/desktop/download?version=0.61.1427&platform=win32&arch=x64";
+      name = "Scape-0.61.1427-Setup.exe";
+      sha256 = "sha256-q7eE7mOkdp7ObLg4NizkpCjoQKiPkFEC42YtAIMaIKE=";
     };
   };
 }

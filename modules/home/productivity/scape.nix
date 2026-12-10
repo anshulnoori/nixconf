@@ -1,6 +1,10 @@
-_: {
+{inputs, ...}: {
   flake.modules.homeManager.desktop = {pkgs, ...}: {
-    home.packages = [(pkgs.callPackage ../../../packages/scape.nix {})];
+    home.packages = [
+      (pkgs.callPackage ../../../packages/scape.nix {
+        inherit (inputs.nixpkgs-electron42.legacyPackages.${pkgs.stdenv.hostPlatform.system}) electron_42;
+      })
+    ];
 
     xdg.mimeApps = {
       enable = true;

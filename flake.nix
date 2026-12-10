@@ -16,6 +16,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Scape bundles Electron 42, which nixpkgs removed after this revision.
+    nixpkgs-electron42.url = "github:NixOS/nixpkgs/e713fda5ec9fad59317d86214b1ee646a11896ea";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
