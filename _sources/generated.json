@@ -1,4 +1,19 @@
 {
+    "crypt": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "crypt",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": "Crypt-0.0.0-dev-26-linux-x64.AppImage",
+            "sha256": "sha256-sNxj8N824MNdhw6H9g79L7wkSG4zGBAqsRdQ1S7EDhw=",
+            "type": "url",
+            "url": "https://anoma.ly/release/crypt/desktop/dev/linux-x64-appimage"
+        },
+        "version": "0.0.0-dev-26"
+    },
     "notion-calendar": {
         "cargoLock": null,
         "date": null,

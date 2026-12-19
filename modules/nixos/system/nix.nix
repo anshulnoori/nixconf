@@ -32,6 +32,7 @@ _: {
         "1password"
         "1password-cli"
         "bluebubbles"
+        "crypt"
         "cuda_nvml_dev"
         "discord-canary"
         "discord-canary-unwrapped"

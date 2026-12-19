@@ -6,6 +6,15 @@
   dockerTools,
 }:
 {
+  crypt = {
+    pname = "crypt";
+    version = "0.0.0-dev-26";
+    src = fetchurl {
+      url = "https://anoma.ly/release/crypt/desktop/dev/linux-x64-appimage";
+      name = "Crypt-0.0.0-dev-26-linux-x64.AppImage";
+      sha256 = "sha256-sNxj8N824MNdhw6H9g79L7wkSG4zGBAqsRdQ1S7EDhw=";
+    };
+  };
   notion-calendar = {
     pname = "notion-calendar";
     version = "1.144.0";
