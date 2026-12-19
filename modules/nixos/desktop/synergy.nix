@@ -13,6 +13,29 @@ _: {
         echo "${dragon.updateBundle}" > "$marker"
       fi
     '';
+    # The agent never recovers when its libei session drops, for example when a
+    # rebuild restarts the desktop portal, so restart it when that happens.
+    eiWatchdog = pkgs.writeShellApplication {
+      name = "synergy-dragon-ei-watchdog";
+      runtimeInputs = [pkgs.systemd pkgs.coreutils];
+      text = ''
+        unit='app-synergy\x2ddragon.service'
+        last=0
+        journalctl --user -u "$unit" -f -n0 -o cat | while IFS= read -r line; do
+          case $line in
+            *"disconnected from eis"* | *"Failed to register with host portal"*)
+              now=$(date +%s)
+              if ((now - last >= 60)); then
+                last=$now
+                echo "EIS session lost, restarting $unit"
+                sleep 3
+                systemctl --user restart "$unit"
+              fi
+              ;;
+          esac
+        done
+      '';
+    };
   in {
     environment.systemPackages = [dragon];
     system.extraDependencies = [dragon.src dragon.updateBundle];
@@ -88,6 +111,18 @@ _: {
           ExecStart = "${binaries}/synergy-dragon-agent";
           Restart = "on-failure";
           RestartSec = 2;
+        };
+      };
+
+      user.services.synergy-dragon-ei-watchdog = {
+        description = "Restart the Synergy Dragon agent when its input session drops";
+        partOf = ["graphical-session.target"];
+        after = ["app-synergy\\x2ddragon.service"];
+        wantedBy = ["graphical-session.target"];
+        serviceConfig = {
+          ExecStart = lib.getExe eiWatchdog;
+          Restart = "always";
+          RestartSec = 5;
         };
       };
     };
