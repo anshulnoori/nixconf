@@ -33,11 +33,11 @@
   };
   scape = {
     pname = "scape";
-    version = "0.61.1427";
+    version = "0.61.1548";
     src = fetchurl {
-      url = "https://api.v2.scape.app/desktop/download?version=0.61.1427&platform=win32&arch=x64";
-      name = "Scape-0.61.1427-Setup.exe";
-      sha256 = "sha256-q7eE7mOkdp7ObLg4NizkpCjoQKiPkFEC42YtAIMaIKE=";
+      url = "https://api.v2.scape.app/desktop/download?version=0.61.1548&platform=win32&arch=x64";
+      name = "Scape-0.61.1548-Setup.exe";
+      sha256 = "sha256-Jy1hdH4od/D/zuTz667qtF6H409bvXVBHR/LScdHWFU=";
     };
   };
 }
