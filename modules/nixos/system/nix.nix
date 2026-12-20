@@ -1,10 +1,24 @@
-_: {
+{inputs, ...}: {
   flake.modules.nixos.base = {
     lib,
     pkgs,
     ...
   }: {
-    nix.package = pkgs.nixVersions.latest;
+    # Sets nix.package to a wrapper that runs iets for nix, nix-build,
+    # nix-shell, nix-instantiate, and nix-eval-jobs, and real Nix otherwise.
+    # iets hands every command to real Nix while plugin-files is set, so
+    # Nix plugins such as nix-tarmac stay off; iets has its own tarball cache.
+    imports = [inputs.iets.nixosModules.default];
+
+    iets = {
+      # The real Nix behind iets: the daemon, store tools, and fallback.
+      classic = {
+        enable = true;
+        nix = pkgs.nixVersions.latest;
+      };
+      # The cache.nixos.org build instead of a local crane build.
+      package = pkgs.iets;
+    };
 
     nix.settings = {
       auto-optimise-store = true;
