@@ -57,8 +57,10 @@ in
     '';
 
     # The window and renderer libraries are loaded with dlopen.
+    # Crypt adds Gmail with an app password unless CRYPT_GOOGLE_SIGN_IN is 1.
     postFixup = ''
       wrapProgram $out/bin/inbox \
+        --set-default CRYPT_GOOGLE_SIGN_IN 1 \
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libGL libX11 libXcursor libXi libxcb libxkbcommon vulkan-loader wayland]} \
         --suffix PATH : ${lib.makeBinPath [xdg-utils]}
     '';
