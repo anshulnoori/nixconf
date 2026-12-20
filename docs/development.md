@@ -2,7 +2,7 @@
 
 ## Environment
 
-Use Lix with flakes enabled. Nix inputs use HTTPS for dependency downloads.
+Use Nix (CppNix) with flakes enabled. Nix inputs use HTTPS for dependency downloads.
 Private GitHub inputs use the existing GitHub CLI credential helper.
 No token is stored in Nix configuration. Run `gh auth status` to check access.
 
@@ -49,7 +49,7 @@ Commit signing and pushes retain 1Password approval requirements.
 long-lived credentials there.
 
 Amp Orbs run `.agents/setup` once and `.agents/resume` after resumption. These
-scripts install or verify Lix and activate the focused direnv shell. They do
+scripts install or verify Nix and activate the focused direnv shell. They do
 not configure a personal binary cache, BuildBuddy, Tailscale, or project secrets.
 
 ## Checks
@@ -122,7 +122,7 @@ or version decreases stop generation for manual review. It never executes the in
 Its Nix package supplies modern 7-Zip, libarchive, libxml2, curl, jq, and OpenSSL.
 
 The same refresher resolves the latest stable releases of `actions/checkout` and
-`samueldr/lix-gha-installer-action` through GitHub's API. Workflow references remain
+`cachix/install-nix-action` through GitHub's API. Workflow references remain
 full commit SHA pins with release comments. Moved existing tags, older releases,
 and malformed responses stop generation. API failures also stop the refresh;
 an optional `GH_TOKEN` can raise the public API rate limit.

@@ -89,8 +89,7 @@ sf_pro_source() {
 stable_action() {
   local repository=$1 pattern release tag ref object sha type depth=0
   case "$repository" in
-  actions/checkout) pattern='^v[0-9]+\.[0-9]+\.[0-9]+$' ;;
-  samueldr/lix-gha-installer-action) pattern='^v[0-9]{4}-[0-9]{2}-[0-9]{2}$' ;;
+  actions/checkout | cachix/install-nix-action) pattern='^v[0-9]+\.[0-9]+\.[0-9]+$' ;;
   *)
     fail 'Unsupported action repository.'
     return 1
@@ -125,9 +124,9 @@ stable_action() {
 
 action_workflow() {
   local line repository resolved tag sha old_tag old_sha prefix
-  local pattern='^([[:space:]]*uses: )(actions/checkout|samueldr/lix-gha-installer-action)@([0-9a-f]{40}) # (v[0-9][0-9.-]*)$'
+  local pattern='^([[:space:]]*uses: )(actions/checkout|cachix/install-nix-action)@([0-9a-f]{40}) # (v[0-9][0-9.-]*)$'
   local -A tags shas counts
-  for repository in actions/checkout samueldr/lix-gha-installer-action; do
+  for repository in actions/checkout cachix/install-nix-action; do
     resolved=$(stable_action "$repository")
     read -r tag sha <<<"$resolved"
     tags[$repository]=$tag
@@ -136,7 +135,7 @@ action_workflow() {
   done
   while IFS= read -r line || [[ -n $line ]]; do
     case "$line" in
-    *'uses: actions/checkout@'* | *'uses: samueldr/lix-gha-installer-action@'*)
+    *'uses: actions/checkout@'* | *'uses: cachix/install-nix-action@'*)
       [[ $line =~ $pattern ]] || fail 'Unexpected pinned action line; inspect the workflow manually.'
       prefix=${BASH_REMATCH[1]}
       repository=${BASH_REMATCH[2]}
@@ -152,7 +151,7 @@ action_workflow() {
     esac
     printf '%s\n' "$line"
   done <"$workflow"
-  [[ ${counts['actions/checkout']} == 1 && ${counts['samueldr/lix-gha-installer-action']} == 1 ]] || fail 'Expected exactly one pin for each supported action.'
+  [[ ${counts['actions/checkout']} == 1 && ${counts['cachix/install-nix-action']} == 1 ]] || fail 'Expected exactly one pin for each supported action.'
 }
 
 normalize_devbox_lock() {

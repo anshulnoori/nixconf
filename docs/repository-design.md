@@ -63,7 +63,7 @@ modules/
 ├── flake/                  repository outputs, development, and checks
 ├── nixos/
 │   ├── boot/               kernel, Limine, and Plymouth
-│   ├── system/             audio, Bluetooth, Lix, logs, cooling, and health
+│   ├── system/             audio, Bluetooth, Nix, logs, cooling, and health
 │   ├── desktop/            session, login, policy, portals, and appearance
 │   ├── gaming/             Steam, GameMode, and Gamescope
 │   ├── containers/         container runtimes
@@ -160,9 +160,8 @@ current repository's `remote.origin.url`, then executes upstream Git.
 ## Inputs and recovery
 
 `nixos-unstable` supplies the package set. Moving inputs are exact revisions in
-`flake.lock`. Lix follows upstream `main` through the official Lix NixOS module;
-if a nightly regression blocks operation, pin both Lix inputs to the last known
-good compatible revisions. Previous NixOS generations remain the primary
+`flake.lock`. Nix is the latest CppNix release in nixpkgs (`nixVersions.latest`),
+so it moves with the nixpkgs input. Previous NixOS generations remain the primary
 rollback path.
 
 The application monorepo is a normal SSH root input pinned in `flake.lock`.
@@ -198,6 +197,5 @@ language toolchains.
 - [Home Manager](https://github.com/nix-community/home-manager)
 - [nvf](https://github.com/NotAShelf/nvf)
 - [Lassulus/wrappers](https://github.com/Lassulus/wrappers)
-- [Lix NixOS module](https://git.lix.systems/lix-project/nixos-module)
 - [wlr-which-key](https://github.com/eepp/wlr-which-key)
 - [Hyprland Home Manager options](https://wiki.hypr.land/Nix/Hyprland-on-Home-Manager/)

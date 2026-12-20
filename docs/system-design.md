@@ -68,8 +68,7 @@ the password in `/etc/shadow`.
 
 - `nixos-unstable` is the package-set foundation.
 - Moving main/nightly inputs are pinned to exact revisions in `flake.lock`.
-- Lix nightly tracks `main`, with its NixOS module pinned to a compatible
-  revision.
+- Nix is the latest CppNix release in nixpkgs (`nixVersions.latest`).
 - Home Manager tracks `master` and follows the system nixpkgs input.
 - Hyprland tracks its default branch and follows the system nixpkgs input.
 - `wlr-which-key`, Walker, and Elephant come from the pinned nixpkgs revision;
@@ -93,10 +92,9 @@ Both `system.stateVersion` and `home.stateVersion` are `"26.05"`. These values
 preserve stateful compatibility defaults; they do not pin packages or prevent
 the flake from using pinned unstable and nightly inputs.
 
-Lix nightly is the normal package manager. If a regression blocks operation,
-pin Lix and its NixOS module to the last known-good compatible revisions.
-Previous NixOS generations remain available from the boot menu; there is no
-separately maintained stable-Lix configuration.
+CppNix from `nixVersions.latest` is the package manager. If a release
+regression blocks operation, set `nix.package` to `nixVersions.stable`.
+Previous NixOS generations remain available from the boot menu.
 
 ## Boot and recovery
 
@@ -625,7 +623,7 @@ before enrolling firmware keys:
 
 - the typed LUKS unlock and encrypted-root boundary;
 - current and previous-generation Limine entries;
-- Lix nightly as the normal package manager;
+- CppNix (`nixVersions.latest`) as the package manager;
 - the selected CachyOS BORE ThinLTO `zen4` kernel;
 - AMD P-state in active EPP mode with the confirmed performance policy;
 - the expected Btrfs subvolume mounts, zram, and encrypted swapfile;

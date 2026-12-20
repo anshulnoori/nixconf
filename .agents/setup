@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-lix_user="${SUDO_USER:-$(id -un)}"
+nix_user="${SUDO_USER:-$(id -un)}"
 tools_profile="$HOME/.local/state/nixconf/orb-profile"
 
 as_root() {
@@ -28,19 +28,19 @@ as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y \
   ca-certificates curl direnv git xz-utils
 
 if ! command -v nix >/dev/null 2>&1 || \
-  ! nix --version 2>/dev/null | grep -F '(Lix, like Nix)' >/dev/null; then
+  ! nix --version 2>/dev/null | grep -F '(Nix)' >/dev/null; then
   installer=$(mktemp)
   trap 'rm -f "$installer"' EXIT
   curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location \
-    https://install.lix.systems/lix -o "$installer"
+    https://channels.nixos.org/nix-latest/nix-installer -o "$installer"
   sh "$installer" install --no-confirm
   rm -f "$installer"
   trap - EXIT
 fi
 
 hash -r
-if ! nix --version | grep -F '(Lix, like Nix)' >/dev/null; then
-  printf 'Lix installation failed.\n' >&2
+if ! nix --version | grep -F '(Nix)' >/dev/null; then
+  printf 'Nix installation failed.\n' >&2
   exit 1
 fi
 
@@ -54,7 +54,7 @@ cat >>"$config_tmp" <<EOF
 # begin nixconf Amp Orb settings
 experimental-features = nix-command flakes
 accept-flake-config = true
-trusted-users = root $lix_user
+trusted-users = root $nix_user
 # end nixconf Amp Orb settings
 EOF
 as_root install -m 0644 "$config_tmp" /etc/nix/nix.conf

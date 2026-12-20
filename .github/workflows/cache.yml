@@ -47,8 +47,8 @@ jobs:
             url."ssh://git@github.com/anshulnoori/monorepo.git".insteadOf \
             https://github.com/anshulnoori/monorepo.git
 
-      - name: Install Lix
-        uses: samueldr/lix-gha-installer-action@a0fee77b2a98bb7c5c0ed7ae6d6ad4903dbdad0d # v2026-06-15
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
         with:
           extra_nix_config: |
             accept-flake-config = true

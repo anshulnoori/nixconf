@@ -69,8 +69,8 @@ Boot decision rather than changing firmware security settings silently.
 ## 2. Enter the pinned installer environment
 
 The official live ISO uses CppNix. Keep it for the temporary live environment;
-a custom installer image is not required. The target flake imports pinned Lix
-nightly, so only the installed system switches to Lix.
+a custom installer image is not required. The installed system uses the latest
+CppNix release from its pinned nixpkgs.
 
 Obtain the repository with the live ISO's nixpkgs Git package. For a new
 checkout, run:
@@ -256,7 +256,7 @@ amp --no-tui --runner-id t1 --remote-control-terminal
 ```
 
 The post-install thread follows the first-boot checklist in `system-design.md`:
-LUKS, Limine generations, Lix nightly, the CachyOS kernel, AMD P-state, mounts,
+LUKS, Limine generations, CppNix, the CachyOS kernel, AMD P-state, mounts,
 zram and swap, Ethernet and DNS, integrated graphics and audio hardware,
 firewall state, and the absence of SSH and Mosh listeners. Plymouth, automatic
 login, and lock behavior are part of the same integrated system check. Secure

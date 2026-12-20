@@ -13,7 +13,7 @@ old=2222222222222222222222222222222222222222
 mode=valid
 github_json() {
   local tag=v7.0.1
-  [[ $1 != samueldr/lix-gha-installer-action ]] || tag=v2026-06-15
+  [[ $1 != cachix/install-nix-action ]] || tag=v32.1.1
   case "$2" in
   releases/latest)
     if [[ $mode == prerelease ]]; then
@@ -85,7 +85,7 @@ xmllint() {
   esac
 }
 reset_workflow() {
-  printf '    uses: actions/checkout@%s # v7.0.0\n    uses: samueldr/lix-gha-installer-action@%s # v2026-06-14\n' "$old" "$old" >"$workflow"
+  printf '    uses: actions/checkout@%s # v7.0.0\n    uses: cachix/install-nix-action@%s # v32.1.0\n' "$old" "$old" >"$workflow"
 }
 run_refresh() {
   local expected=$1 result
@@ -105,7 +105,7 @@ for mode in valid annotated; do
   reset_workflow
   run_refresh success
   grep -q "checkout@$fixture_sha # v7.0.1" "$workflow"
-  grep -q "installer-action@$fixture_sha # v2026-06-15" "$workflow"
+  grep -q "install-nix-action@$fixture_sha # v32.1.1" "$workflow"
   expected="sha256-$(printf 'fixture DMG bytes' | openssl dgst -sha256 -binary | openssl base64 -A)"
   jq -e --arg hash "$expected" '.hash == $hash and .version == "27.0.1789118100"' "$sf_pro_pin" >/dev/null
 done
@@ -147,7 +147,7 @@ printf '{"nodes":{}}\n' >flake.lock
 for mode in prerelease malformed layout entity traversal font xml identifier version downgrade moved; do
   reset_workflow
   if [[ $mode == moved ]]; then
-    printf '    uses: actions/checkout@%s # v7.0.1\n    uses: samueldr/lix-gha-installer-action@%s # v2026-06-15\n' "$old" "$old" >"$workflow"
+    printf '    uses: actions/checkout@%s # v7.0.1\n    uses: cachix/install-nix-action@%s # v32.1.1\n' "$old" "$old" >"$workflow"
   fi
   cp "$workflow" before-workflow
   cp "$sf_pro_pin" before-pin

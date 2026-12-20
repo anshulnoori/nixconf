@@ -4,14 +4,13 @@ _: {
     pkgs,
     ...
   }: {
-    nix.package = pkgs.lixPackageSets.git.lix;
+    nix.package = pkgs.nixVersions.latest;
 
     nix.settings = {
       auto-optimise-store = true;
       experimental-features = [
         "nix-command"
         "flakes"
-        "flake-self-attrs"
       ];
       extra-substituters = [
         "https://afnix-hydra.s3-bulk-web.afnix.fr/"
