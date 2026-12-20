@@ -121,7 +121,10 @@ automatically restart Amp, SSH connections, or editors. Resurrect stores snapsho
 in its default `~/.tmux/resurrect` directory. The theme loads before continuum
 to preserve its autosave hook.
 
-Direnv and nix-direnv load approved project environments through the Zsh hook.
+Direnv and nix-direnv load approved project environments through the
+direnv-instant Zsh hook, which runs direnv in a background daemon so the prompt
+returns at once. When loading takes longer than four seconds, it shows direnv
+output in a tmux or kitty split. Kitty accepts remote control only on its socket.
 New panes and windows retain the current directory. Sesh starts project sessions
 in their selected directories. The lazygit popup uses `direnv exec` because it
 does not start an interactive shell. Shell popups use the Zsh hook.
@@ -157,28 +160,28 @@ Use the `sensors` command from `lm_sensors` for terminal sensor readings.
 
 ## CLI toolkit
 
-| Area                   | Tools                |
-| ---------------------- | -------------------- |
-| Search and discovery   | ripgrep, fd, fzf     |
-| File display           | bat, eza             |
-| Structured data        | jq, yq, gron, Miller |
-| Text and HTML          | sd, htmlq            |
-| Command-output parsing | jc                   |
-| Git output             | delta                |
-| Benchmarking           | hyperfine            |
-| GitHub                 | gh                   |
-| Environment activation | direnv + nix-direnv  |
-| Disk inspection        | dust, duf            |
-| Process inspection     | procs                |
-| Archives               | ouch                 |
-| HTTP                   | xh                   |
-| File watching          | watchexec            |
-| Remote client          | Mosh + OpenSSH       |
-| Terminal recording     | asciinema            |
-| Downloads              | aria2                |
-| Network diagnostics    | nmap                 |
-| Hardware sensors       | lm_sensors           |
-| System information     | Fastfetch            |
+| Area                   | Tools                       |
+| ---------------------- | --------------------------- |
+| Search and discovery   | ripgrep, fd, fzf            |
+| File display           | bat, eza                    |
+| Structured data        | jq, yq, gron, Miller        |
+| Text and HTML          | sd, htmlq                   |
+| Command-output parsing | jc                          |
+| Git output             | delta                       |
+| Benchmarking           | hyperfine                   |
+| GitHub                 | gh                          |
+| Environment activation | direnv-instant + nix-direnv |
+| Disk inspection        | dust, duf                   |
+| Process inspection     | procs                       |
+| Archives               | ouch                        |
+| HTTP                   | xh                          |
+| File watching          | watchexec                   |
+| Remote client          | Mosh + OpenSSH              |
+| Terminal recording     | asciinema                   |
+| Downloads              | aria2                       |
+| Network diagnostics    | nmap                        |
+| Hardware sensors       | lm_sensors                  |
+| System information     | Fastfetch                   |
 
 ## Nix tooling and structure
 
@@ -190,12 +193,14 @@ Use the `sensors` command from `lm_sensors` for terminal sensor readings.
 | Neovim configuration     | nvf                            | Home Manager owns one integrated editor configuration                      |
 | Selective package wraps  | Lassulus/wrappers              | Add fixed flags or environment only when a package needs them              |
 | Project environments     | Per-project `devShells`        | No global Rust, Go, Zig, OCaml, Java, Android, Python, or C/C++ toolchains |
-| Automatic activation     | direnv + nix-direnv            | Enter project shells on directory change                                   |
+| Automatic activation     | direnv-instant + nix-direnv    | Enter project shells on directory change without blocking the prompt       |
 | Rebuild frontend         | nh                             | Wrap rebuild, update, and cleanup workflows                                |
 | Build visualization      | nix-output-monitor             | Used directly and through nh                                               |
 | Activation comparison    | dix                            | Built into nh and shown during system activation                           |
 | Generation comparison    | nvd                            | Summarize package changes between generations                              |
-| Closure inspection       | nix-tree                       | Explain store dependencies                                                 |
+| Closure inspection       | nix-tree-rs                    | Explain store dependencies; `--diff` ranks closure changes by size         |
+| Derivation comparison    | nix-diff-rs                    | Explain why two derivations differ                                         |
+| Foreign shebangs         | envfs + nix-ld                 | Resolve `/usr/bin` and `/bin` paths from the caller's PATH                 |
 | Package index            | nix-index                      | Find packages that provide files and commands                              |
 | Missing-command lookup   | comma                          | Run commands through nix-index results                                     |
 | Documentation search     | Native Nix/NixOS documentation | Do not add manix initially                                                 |

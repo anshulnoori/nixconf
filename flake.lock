@@ -146,6 +146,29 @@
         "type": "github"
       }
     },
+    "direnv-instant": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797491087,
+        "narHash": "sha256-ocw4uWFJb4Jcb6DZ9Ycldg4erwizqJ7gVa93UuqrC/c=",
+        "owner": "Mic92",
+        "repo": "direnv-instant",
+        "rev": "0beae9c9d6cb315588eb57cdfca81ec19094cf89",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "direnv-instant",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -1090,6 +1113,26 @@
         "type": "github"
       }
     },
+    "nix-diff-rs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797701039,
+        "narHash": "sha256-zLUTTeb49AteSo/NPjQqxVhWKU6MQugUVhCu/DI7k7A=",
+        "owner": "Mic92",
+        "repo": "nix-diff-rs",
+        "rev": "74ed3dbb9f0909a486b81bc8515836d32d9792a5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "nix-diff-rs",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -1123,6 +1166,26 @@
       "original": {
         "owner": "nix-community",
         "repo": "nix-index-database",
+        "type": "github"
+      }
+    },
+    "nix-tree-rs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797260097,
+        "narHash": "sha256-LPVcL44nxSJdn5pCTGUHEnGnTTzwCJacpPQeOs5TWFQ=",
+        "owner": "Mic92",
+        "repo": "nix-tree-rs",
+        "rev": "b6a1c04e99093b271f465c00d8e4a447111d6e3f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "nix-tree-rs",
         "type": "github"
       }
     },
@@ -1419,6 +1482,7 @@
     },
     "root": {
       "inputs": {
+        "direnv-instant": "direnv-instant",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "git-hooks-nix": "git-hooks-nix",
@@ -1430,8 +1494,10 @@
         "namespace-devbox-release": "namespace-devbox-release",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
+        "nix-diff-rs": "nix-diff-rs",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
+        "nix-tree-rs": "nix-tree-rs",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-electron42": "nixpkgs-electron42",
         "nvf": "nvf",

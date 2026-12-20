@@ -1,9 +1,12 @@
-_: {
-  flake.modules.homeManager.base = {pkgs, ...}: {
+{inputs, ...}: {
+  flake.modules.homeManager.base = {pkgs, ...}: let
+    inherit (pkgs.stdenv.hostPlatform) system;
+  in {
     home.packages = with pkgs; [
       dix
+      inputs.nix-diff-rs.packages.${system}.default
       nix-output-monitor
-      nix-tree
+      inputs.nix-tree-rs.packages.${system}.default
       nvd
     ];
   };
