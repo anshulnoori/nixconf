@@ -5,6 +5,8 @@ _: {
       users.root.hashedPassword = "!";
     };
     systemd.sysusers.enable = false;
+    # Creates users in place of the Perl activation script, keeping UIDs.
+    services.userborn.enable = true;
 
     security.sudo-rs = {
       enable = true;

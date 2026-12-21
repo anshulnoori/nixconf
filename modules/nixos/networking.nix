@@ -16,6 +16,7 @@ _: {
         enable = true;
         settings.General.EnableNetworkConfiguration = false;
       };
+      nftables.enable = true;
       firewall = {
         enable = true;
         trustedInterfaces = [];
