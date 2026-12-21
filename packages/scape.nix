@@ -8,24 +8,26 @@
   copyDesktopItems,
   p7zip,
   asar,
-  electron_42,
+  electron_43,
   glib,
   gsettings-desktop-schemas,
   gtk3,
   xdg-utils,
 }: let
   release = (callPackage ../_sources/generated.nix {}).scape;
-  electron = electron_42.overrideAttrs (old: {
-    meta = old.meta // {knownVulnerabilities = [];};
-  });
+  electron = electron_43;
   libexec = "libexec/scape";
 
   betterSqlite3 = rec {
+    # The version Scape bundles. Its release has no Electron 43 build, and
+    # 12.12.0 changes only the bundled SQLite and build files, so its native
+    # binding runs under the bundled 12.11.1 JavaScript.
     version = "12.11.1";
-    abi = "146";
+    binaryVersion = "12.12.0";
+    abi = "148";
     src = fetchurl {
-      url = "https://github.com/WiseLibs/better-sqlite3/releases/download/v${version}/better-sqlite3-v${version}-electron-v${abi}-linux-x64.tar.gz";
-      hash = "sha256-4gIa7tgN5PFSElJeMFZXVqqueQ5o4yKd9tE0X0OAMiE=";
+      url = "https://github.com/WiseLibs/better-sqlite3/releases/download/v${binaryVersion}/better-sqlite3-v${binaryVersion}-electron-v${abi}-linux-x64.tar.gz";
+      hash = "sha256-Oc5afADGTdqRcZxN6IDokYFcvR9scMNnoFt5p0OLWx8=";
     };
   };
 in

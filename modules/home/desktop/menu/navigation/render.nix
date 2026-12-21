@@ -86,11 +86,11 @@ _: {
 
       local entries = {
         ${lib.concatStringsSep ",\n  " (map (node:
-        renderEntry {
-          inherit node;
-          path = menu.pathParts ++ [node];
-        })
-      menu.children)}
+          renderEntry {
+            inherit node;
+            path = menu.pathParts ++ [node];
+          })
+        menu.children)}
       }
 
       function GetEntries()
@@ -131,12 +131,13 @@ _: {
           ++ lib.optionals (node ? children) (flattenNodes condition path node.children)
       )
       nodes;
-    rootEntries = map (node:
-      renderEntry {
-        inherit node;
-        path = [node];
-      })
-    tree;
+    rootEntries =
+      map (node:
+        renderEntry {
+          inherit node;
+          path = [node];
+        })
+      tree;
     searchEntries = map (entry:
       renderEntry {
         inherit (entry) node path condition;

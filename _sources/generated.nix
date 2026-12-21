@@ -6,15 +6,6 @@
   dockerTools,
 }:
 {
-  crypt = {
-    pname = "crypt";
-    version = "0.0.0-dev-26";
-    src = fetchurl {
-      url = "https://anoma.ly/release/crypt/desktop/dev/linux-x64-appimage";
-      name = "Crypt-0.0.0-dev-26-linux-x64.AppImage";
-      sha256 = "sha256-sNxj8N824MNdhw6H9g79L7wkSG4zGBAqsRdQ1S7EDhw=";
-    };
-  };
   notion-calendar = {
     pname = "notion-calendar";
     version = "1.144.0";
@@ -26,27 +17,27 @@
   };
   proton-ge-aarch64 = {
     pname = "proton-ge-aarch64";
-    version = "GE-Proton11-17";
+    version = "GE-Proton11-19";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-aarch64.tar.gz";
-      sha256 = "sha256-fh20676ljwJAZScDxY7DLZxtxX+WUKJnCQYpXz2Re8w=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-19/GE-Proton11-19-aarch64.tar.gz";
+      sha256 = "sha256-7cM21VOL7AihOmCjCN32tAYsCjnltcAdpif0TAi/WnE=";
     };
   };
   proton-ge-x86_64 = {
     pname = "proton-ge-x86_64";
-    version = "GE-Proton11-17";
+    version = "GE-Proton11-19";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-x86_64.tar.gz";
-      sha256 = "sha256-LqhWt4WF2iaFgJUAHC9B2q5LQYwCTSaqdS57Jg/pTHg=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-19/GE-Proton11-19-x86_64.tar.gz";
+      sha256 = "sha256-hPipBrO/BZdIkFDdxwnyBboTZo3r60EuJskhZ1uHf58=";
     };
   };
   scape = {
     pname = "scape";
-    version = "0.61.1548";
+    version = "0.61.1682";
     src = fetchurl {
-      url = "https://api.v2.scape.app/desktop/download?version=0.61.1548&platform=win32&arch=x64";
-      name = "Scape-0.61.1548-Setup.exe";
-      sha256 = "sha256-Jy1hdH4od/D/zuTz667qtF6H409bvXVBHR/LScdHWFU=";
+      url = "https://api.v2.scape.app/desktop/download?version=0.61.1682&platform=win32&arch=x64";
+      name = "Scape-0.61.1682-Setup.exe";
+      sha256 = "sha256-HahpCCY/vegQCfK+jyH1WuvESY4JKlMQuqXwjmA2+Ig=";
     };
   };
 }

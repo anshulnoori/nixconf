@@ -11,13 +11,6 @@ src.cmd = 'curl -fsS --proto =https https://calendar-desktop-release.notion-stat
 fetch.url = "https://calendar-desktop-release.notion-static.com/Notion%20Calendar-darwin-x64-$ver.zip"
 url.name = "notion-calendar-darwin-x64-$ver.zip"
 
-# The download link always serves the newest dev build, so the file name
-# carries the version to refetch it when the feed's version changes.
-[crypt]
-src.cmd = 'curl -fsS --proto =https https://anoma.ly/release/crypt/desktop/dev.json | sed -nE "s/.*\"version\": *\"([^\"]+)\".*/\1/p"'
-fetch.url = "https://anoma.ly/release/crypt/desktop/dev/linux-x64-appimage"
-url.name = "Crypt-$ver-linux-x64.AppImage"
-
 [scape]
 src.cmd = 'curl -fsS --proto =https -o /dev/null -w %{redirect_url} "https://api.v2.scape.app/desktop/download?platform=win32&arch=x64" | sed -E "s|.*/Scape-([0-9.]+)-Setup[.]exe.*|\1|"'
 fetch.url = "https://api.v2.scape.app/desktop/download?version=$ver&platform=win32&arch=x64"
