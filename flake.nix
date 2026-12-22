@@ -15,7 +15,8 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # The channel tarball, which nix-tarmac fetches about twice as fast as github:.
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -70,8 +71,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    iets = {
-      url = "github:numtide/iets";
+    nix-tarmac = {
+      url = "github:Mic92/nix-tarmac";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

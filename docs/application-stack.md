@@ -185,26 +185,25 @@ Use the `sensors` command from `lm_sensors` for terminal sensor readings.
 
 ## Nix tooling and structure
 
-| Role                     | Selection                      | Notes                                                                                                         |
-| ------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Flake composition        | flake-parts                    | Top-level flake framework                                                                                     |
-| Recursive module imports | import-tree                    | Discover modules without maintaining manual import lists                                                      |
-| User configuration       | Home Manager                   | User services, packages, and dotfiles                                                                         |
-| Neovim configuration     | nvf                            | Home Manager owns one integrated editor configuration                                                         |
-| Selective package wraps  | Lassulus/wrappers              | Add fixed flags or environment only when a package needs them                                                 |
-| Project environments     | Per-project `devShells`        | No global Rust, Go, Zig, OCaml, Java, Android, Python, or C/C++ toolchains                                    |
-| Automatic activation     | direnv-instant + nix-direnv    | Enter project shells on directory change without blocking the prompt                                          |
-| Rebuild frontend         | nh                             | Wrap rebuild, update, and cleanup workflows                                                                   |
-| Build visualization      | nix-output-monitor             | Used directly and through nh                                                                                  |
-| Activation comparison    | dix                            | Built into nh and shown during system activation                                                              |
-| Generation comparison    | nvd                            | Summarize package changes between generations                                                                 |
-| Closure inspection       | nix-tree-rs                    | Explain store dependencies; `--diff` ranks closure changes by size                                            |
-| Derivation comparison    | nix-diff-rs                    | Explain why two derivations differ                                                                            |
-| Nix client               | iets classic mode              | Rust evaluator under `nix`, `nix-build`, and `nix-shell`; real CppNix runs the daemon and anything iets lacks |
-| Foreign shebangs         | envfs + nix-ld                 | Resolve `/usr/bin` and `/bin` paths from the caller's PATH                                                    |
-| Package index            | nix-index                      | Find packages that provide files and commands                                                                 |
-| Missing-command lookup   | comma                          | Run commands through nix-index results                                                                        |
-| Documentation search     | Native Nix/NixOS documentation | Do not add manix initially                                                                                    |
+| Role                     | Selection                      | Notes                                                                      |
+| ------------------------ | ------------------------------ | -------------------------------------------------------------------------- |
+| Flake composition        | flake-parts                    | Top-level flake framework                                                  |
+| Recursive module imports | import-tree                    | Discover modules without maintaining manual import lists                   |
+| User configuration       | Home Manager                   | User services, packages, and dotfiles                                      |
+| Neovim configuration     | nvf                            | Home Manager owns one integrated editor configuration                      |
+| Selective package wraps  | Lassulus/wrappers              | Add fixed flags or environment only when a package needs them              |
+| Project environments     | Per-project `devShells`        | No global Rust, Go, Zig, OCaml, Java, Android, Python, or C/C++ toolchains |
+| Automatic activation     | direnv-instant + nix-direnv    | Enter project shells on directory change without blocking the prompt       |
+| Rebuild frontend         | nh                             | Wrap rebuild, update, and cleanup workflows                                |
+| Build visualization      | nix-output-monitor             | Used directly and through nh                                               |
+| Activation comparison    | dix                            | Built into nh and shown during system activation                           |
+| Generation comparison    | nvd                            | Summarize package changes between generations                              |
+| Closure inspection       | nix-tree-rs                    | Explain store dependencies; `--diff` ranks closure changes by size         |
+| Derivation comparison    | nix-diff-rs                    | Explain why two derivations differ                                         |
+| Foreign shebangs         | envfs + nix-ld                 | Resolve `/usr/bin` and `/bin` paths from the caller's PATH                 |
+| Package index            | nix-index                      | Find packages that provide files and commands                              |
+| Missing-command lookup   | comma                          | Run commands through nix-index results                                     |
+| Documentation search     | Native Nix/NixOS documentation | Do not add manix initially                                                 |
 
 The NixOS `nh` module sets `/etc/nixos` as the default flake, allowing `nh os`
 to select `t1` from the hostname and rebuild the integrated Home Manager
