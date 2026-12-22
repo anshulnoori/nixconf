@@ -1066,11 +1066,11 @@
         "zig": "zig"
       },
       "locked": {
-        "lastModified": 1797463809,
-        "narHash": "sha256-sEeA/Sad18qL0zAQ0zEzaWLz4Ai1nuRlyAvZNrDtXyc=",
+        "lastModified": 1797824254,
+        "narHash": "sha256-/weiRiRZ3WMRbiYmsNqVKaz9EKkyqcixp40Qke09vWU=",
         "ref": "refs/heads/main",
-        "rev": "a4baaf64988006db4cea44889b10bbc9874d9346",
-        "revCount": 475,
+        "rev": "d06806e77f78a6fe253aed91576e5bd12b8e97a4",
+        "revCount": 508,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/anshulnoori/monorepo.git"
@@ -1972,11 +1972,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787185267,
-        "narHash": "sha256-1I+ewjAECdVTHSaeViyKOup7MK1pxLyfuJ5dlsMAEfU=",
+        "lastModified": 1797726491,
+        "narHash": "sha256-BvHJMHUAMTfMYYTyTwpEIk8LyoLrpgAVKEjQYyzhY48=",
         "owner": "mitchellh",
         "repo": "zig-overlay",
-        "rev": "6b5e8a65de00723fae1f3c6d6434469ac754715c",
+        "rev": "7a7c3870208cdaa5b51bfe615c0c0e5f8bc3c3c7",
         "type": "github"
       },
       "original": {
