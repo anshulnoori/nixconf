@@ -84,6 +84,11 @@ the password in `/etc/shadow`.
   `modules/home/nix/vulnix-whitelist.toml` lists name collisions and CVEs
   outside the affected versions. Version-specific entries name the version, so
   they stop matching after an update.
+- When a security release has not reached `nixos-unstable`,
+  `modules/nixos/system/dependency-grafts.nix` grafts it into the system with
+  `system.replaceDependencies` instead of rebuilding its dependents. Once the
+  pinned nixpkgs ships that version or a newer one, the graft applies nothing
+  and evaluation warns to remove it.
 - CI runs repository maintenance on GitHub-hosted runners after pushes. System
   validation and builds run locally; CI does not generate updates or publish a
   personal binary cache. Renovate is disabled. Niks3 and R2 are deferred.
