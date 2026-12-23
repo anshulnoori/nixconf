@@ -2,9 +2,21 @@
 cve = ["CVE-2024-9410"]
 comment = "Ada.cx Sentry configuration, not the Ada URL parser"
 
+["avahi"]
+cve = ["CVE-2021-26720"]
+comment = "Debian avahi-daemon-check-dns.sh, not shipped by NixOS"
+
 ["bookshelf"]
 cve = ["CVE-2021-24478"]
 comment = "Bookshelf WordPress plugin, not the TeX package"
+
+["brotli-1.2.1"]
+cve = ["CVE-2026-111497"]
+comment = "Affects 1.0.3 through 1.2.0"
+
+["cups"]
+cve = ["CVE-2022-26691"]
+comment = "Fixed in CUPS 2.4.2; NVD matches macOS releases"
 
 ["dash"]
 cve = ["CVE-2024-21485"]
@@ -22,9 +34,17 @@ comment = "Affects only GCC targeting AArch64"
 cve = ["CVE-2021-21684", "CVE-2022-30947", "CVE-2022-36882", "CVE-2022-36883", "CVE-2022-36884", "CVE-2022-38663"]
 comment = "Jenkins Git plugin, not Git"
 
+["glibc-2.44-79"]
+cve = ["CVE-2026-6238"]
+comment = "Affects 2.0.1 through 2.43"
+
 ["impala"]
 cve = ["CVE-2021-28131"]
 comment = "Apache Impala, not the Wi-Fi TUI"
+
+["jq-1.8.2"]
+cve = ["CVE-2026-44777"]
+comment = "Affects 1.8.2rc1 and earlier"
 
 ["kitty"]
 cve = ["CVE-2023-48795", "CVE-2024-23749", "CVE-2024-25003", "CVE-2024-25004"]
@@ -33,6 +53,10 @@ comment = "KiTTY (PuTTY fork) and OpenSSH Terrapin, not the kitty terminal"
 ["lapack-3"]
 cve = ["CVE-2021-4048"]
 comment = "Generic LAPACK API wrapper; the version is the API, not reference LAPACK 3.0"
+
+["libmpeg2"]
+cve = ["CVE-2022-37416"]
+comment = "Ittiam libmpeg2 for Android, not the libmpeg2 MPEG-2 decoder"
 
 ["malcontent"]
 cve = ["CVE-2026-24845", "CVE-2026-28407"]

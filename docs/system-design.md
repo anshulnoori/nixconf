@@ -81,7 +81,9 @@ the password in `/etc/shadow`.
   `/run/current-system`. It writes `~/.local/state/vulnix/report.txt` and sends
   a notification only for CVEs that the previous scan did not report. It never
   changes inputs or the system. TeX Live packages are skipped, and
-  `modules/home/nix/vulnix-whitelist.toml` lists name collisions by CVE.
+  `modules/home/nix/vulnix-whitelist.toml` lists name collisions and CVEs
+  outside the affected versions. Version-specific entries name the version, so
+  they stop matching after an update.
 - CI runs repository maintenance on GitHub-hosted runners after pushes. System
   validation and builds run locally; CI does not generate updates or publish a
   personal binary cache. Renovate is disabled. Niks3 and R2 are deferred.

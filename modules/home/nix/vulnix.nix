@@ -1,5 +1,16 @@
 _: {
   flake.modules.homeManager.desktop = {pkgs, ...}: let
+    vulnix = pkgs.vulnix.overridePythonAttrs (old: {
+      patches =
+        (old.patches or [])
+        ++ [
+          # https://github.com/nix-community/vulnix/pull/185
+          (pkgs.fetchpatch {
+            url = "https://github.com/nix-community/vulnix/commit/3596c6974446200e7f30af0c0f60b021044d0192.patch";
+            hash = "sha256-QZ5wc29OynxuUry8Ei2apWmoPVCyz8u3ASaI7KjE0Dg=";
+          })
+        ];
+    });
     scan = pkgs.writeShellApplication {
       name = "nixconf-vulnix-scan";
       runtimeInputs = with pkgs; [
@@ -43,7 +54,7 @@ _: {
       '';
     };
   in {
-    home.packages = [pkgs.vulnix];
+    home.packages = [vulnix];
 
     systemd.user = {
       services.nixconf-vulnix = {
