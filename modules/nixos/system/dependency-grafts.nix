@@ -15,10 +15,17 @@ _: {
       else lib.warn "dependency-grafts: nixpkgs ships ${old.name}; remove its graft" [];
     ffmpeg = outputs: old:
       graft outputs old ((old.override {
-          version = "9.0.3";
-          hash = "sha256-fUMzz2nDZoVQsm7al4Ao7RJVVRXhL/PifyRHvmvwb3A=";
+          # 9.1.0, not 9.1, so store names keep the length of 9.0.2.
+          version = "9.1.0";
+          source = pkgs.fetchgit {
+            url = "https://git.ffmpeg.org/ffmpeg.git";
+            rev = "n9.1";
+            hash = "sha256-XK9nk9wqoINbMqjTE6dWm4E5b3wmke4vsqeHshgu6UQ=";
+          };
         }).overrideAttrs (previous: {
           patches = lib.filter (patch: patch.name or "" != "openapv-1.1-compat.patch") previous.patches;
+          # 9.1 removed the OpenGL output device.
+          configureFlags = lib.subtractLists ["--enable-opengl" "--disable-opengl"] previous.configureFlags;
         }));
     unbound = old:
       graft ["lib"] old (old.overrideAttrs (_: previous: {
