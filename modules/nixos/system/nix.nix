@@ -1,5 +1,5 @@
-{inputs, ...}: {
-  flake.modules.nixos.base = {
+{inputs, ...}: let
+  module = {
     lib,
     pkgs,
     ...
@@ -49,5 +49,10 @@
         "steam-unwrapped"
         "synergy-dragon"
       ];
+  };
+in {
+  flake.modules.nixos = {
+    base = module;
+    orb = module;
   };
 }

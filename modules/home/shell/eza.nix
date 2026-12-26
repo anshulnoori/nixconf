@@ -1,5 +1,5 @@
-_: {
-  flake.modules.homeManager.base.programs = {
+_: let
+  module.programs = {
     eza = {
       enable = true;
       icons = "auto";
@@ -10,5 +10,10 @@ _: {
       lsa = "eza --all";
       lst = "eza --tree";
     };
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 }

@@ -1,5 +1,5 @@
-{inputs, ...}: {
-  flake.modules.homeManager.base = {
+{inputs, ...}: let
+  module = {
     imports = [inputs.nix-index-database.homeModules.default];
 
     programs.nix-index = {
@@ -8,5 +8,10 @@
     };
 
     programs.nix-index-database.comma.enable = true;
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 }

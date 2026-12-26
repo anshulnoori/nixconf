@@ -1,9 +1,5 @@
-_: {
-  flake.modules.homeManager.base = {
-    lib,
-    pkgs,
-    ...
-  }: {
+_: let
+  module = {
     xdg.configFile."git/allowed_signers".text = ''
       anshulnoori@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE
       anshulnoori+github@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFzVmQzhajkwYF/s1jWyLwAAjGnmAhBqB3VEKP2S/Xwf
@@ -21,18 +17,13 @@ _: {
             co = "checkout";
             st = "status";
           };
-          commit.gpgSign = true;
-          core.editor = "nvim";
           diff = {
             algorithm = "histogram";
             colorMoved = "zebra";
           };
           gpg = {
             format = "ssh";
-            ssh = {
-              allowedSignersFile = "~/.config/git/allowed_signers";
-              program = lib.getExe' pkgs._1password-gui "op-ssh-sign";
-            };
+            ssh.allowedSignersFile = "~/.config/git/allowed_signers";
           };
           init.defaultBranch = "main";
           merge.conflictStyle = "zdiff3";
@@ -42,20 +33,15 @@ _: {
             enabled = true;
             autoUpdate = true;
           };
-          tag.gpgSign = true;
           user = {
             name = "Anshul Noori";
             email = "anshulnoori@gmail.com";
-            signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE";
             useConfigOnly = true;
           };
         };
       };
 
-      gh = {
-        enable = true;
-        settings.git_protocol = "ssh";
-      };
+      gh.enable = true;
 
       delta = {
         enable = true;
@@ -64,7 +50,6 @@ _: {
           line-numbers = true;
           navigate = true;
           side-by-side = true;
-          syntax-theme = "base16-stylix";
         };
       };
 
@@ -75,6 +60,26 @@ _: {
         lines = "git ls-files -z | xargs -0 wc -l";
       };
     };
+  };
+in {
+  flake.modules.homeManager.orb = module;
+
+  flake.modules.homeManager.base = {
+    lib,
+    pkgs,
+    ...
+  }: {
+    imports = [module];
+
+    programs.git.settings = {
+      commit.gpgSign = true;
+      core.editor = "nvim";
+      gpg.ssh.program = lib.getExe' pkgs._1password-gui "op-ssh-sign";
+      tag.gpgSign = true;
+      user.signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE";
+    };
+    programs.delta.options.syntax-theme = "base16-stylix";
+    programs.gh.settings.git_protocol = "ssh";
   };
 
   flake.modules.homeManager.desktop.stylix.targets.lazygit.enable = true;

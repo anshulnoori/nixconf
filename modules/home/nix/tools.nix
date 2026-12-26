@@ -1,5 +1,5 @@
-{inputs, ...}: {
-  flake.modules.homeManager.base = {pkgs, ...}: let
+{inputs, ...}: let
+  module = {pkgs, ...}: let
     inherit (pkgs.stdenv.hostPlatform) system;
   in {
     home.packages = with pkgs; [
@@ -10,5 +10,10 @@
       inputs.nix-tree-rs.packages.${system}.default
       nvd
     ];
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 }

@@ -1,5 +1,5 @@
-_: {
-  flake.modules.homeManager.base = {pkgs, ...}: {
+_: let
+  module = {pkgs, ...}: {
     home.packages = with pkgs; [
       asciinema
       devenv
@@ -19,5 +19,10 @@ _: {
       tealdeer.enable = true;
       zsh.shellAliases.h = "hyperfine";
     };
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 }

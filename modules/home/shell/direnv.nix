@@ -1,5 +1,5 @@
-{inputs, ...}: {
-  flake.modules.homeManager.base = {lib, ...}: {
+{inputs, ...}: let
+  module = {lib, ...}: {
     imports = [inputs.direnv-instant.homeModules.default];
 
     programs = {
@@ -15,5 +15,10 @@
       # so escape-sequence remote control stays disabled.
       kitty.settings.allow_remote_control = lib.mkForce "socket-only";
     };
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 }

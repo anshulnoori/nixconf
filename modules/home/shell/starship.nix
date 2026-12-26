@@ -1,5 +1,5 @@
-_: {
-  flake.modules.homeManager.base.programs.starship = {
+_: let
+  module.programs.starship = {
     enable = true;
     settings = {
       add_newline = true;
@@ -40,6 +40,11 @@ _: {
         deleted = "";
       };
     };
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 
   flake.modules.homeManager.desktop.stylix.targets.starship.enable = true;

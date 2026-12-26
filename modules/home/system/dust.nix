@@ -1,5 +1,10 @@
-_: {
-  flake.modules.homeManager.base = {pkgs, ...}: {
+_: let
+  module = {pkgs, ...}: {
     home.packages = [pkgs.dust];
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 }

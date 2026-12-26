@@ -1,5 +1,5 @@
-_: {
-  flake.modules.homeManager.base = {pkgs, ...}: let
+_: let
+  module = {pkgs, ...}: let
     sessionPicker = pkgs.writeShellApplication {
       name = "tmux-session-picker";
       runtimeInputs = with pkgs; [sesh fzf tmux zoxide];
@@ -86,6 +86,11 @@ _: {
         bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
       '';
     };
+  };
+in {
+  flake.modules.homeManager = {
+    base = module;
+    orb = module;
   };
 
   flake.modules.homeManager.desktop = {
