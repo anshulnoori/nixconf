@@ -62,25 +62,29 @@ _: let
     };
   };
 in {
-  flake.modules.homeManager.orb = module;
+  flake.modules.homeManager = {
+    orb = module;
 
-  flake.modules.homeManager.base = {
-    lib,
-    pkgs,
-    ...
-  }: {
-    imports = [module];
+    base = {
+      lib,
+      pkgs,
+      ...
+    }: {
+      imports = [module];
 
-    programs.git.settings = {
-      commit.gpgSign = true;
-      core.editor = "nvim";
-      gpg.ssh.program = lib.getExe' pkgs._1password-gui "op-ssh-sign";
-      tag.gpgSign = true;
-      user.signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE";
+      programs = {
+        git.settings = {
+          commit.gpgSign = true;
+          core.editor = "nvim";
+          gpg.ssh.program = lib.getExe' pkgs._1password-gui "op-ssh-sign";
+          tag.gpgSign = true;
+          user.signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE";
+        };
+        delta.options.syntax-theme = "base16-stylix";
+        gh.settings.git_protocol = "ssh";
+      };
     };
-    programs.delta.options.syntax-theme = "base16-stylix";
-    programs.gh.settings.git_protocol = "ssh";
-  };
 
-  flake.modules.homeManager.desktop.stylix.targets.lazygit.enable = true;
+    desktop.stylix.targets.lazygit.enable = true;
+  };
 }
