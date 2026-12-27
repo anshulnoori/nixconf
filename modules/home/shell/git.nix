@@ -2,6 +2,8 @@ _: let
   module = {
     xdg.configFile."git/allowed_signers".text = ''
       anshulnoori@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE
+      anshulnoori@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF1s+TDNK8NtHueRDtGU3BkZXgZOtCLY0zHTnPSBjs7F
+      amp@ampcode.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICAxzx0BEADz6g6gJl4Yym4WnRrYKFfMUMAf1DjkhD6J
       anshulnoori+github@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFzVmQzhajkwYF/s1jWyLwAAjGnmAhBqB3VEKP2S/Xwf
       anshulnoori+github@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINjLNqd9uRYC2EpxIj6CoSSwe0KOZ3q0mJeMEiMH+ATE
       246713988+maroonverticalshape@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9q+hfnkUS3lNwGHuRprxjm6bd2Logahr2jHmLT+jC3
